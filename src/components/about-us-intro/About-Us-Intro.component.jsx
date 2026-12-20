@@ -20,7 +20,7 @@ const AboutUsIntro = () => {
 
           <div className="flex flex-col md:flex-row gap-12 items-center">
             <div className="w-full md:w-1/3">
-              <h2 className="text-secondary font-bold tracking-widest uppercase mb-4 text-sm">Who We Are</h2>
+              <p className="text-secondary font-bold tracking-widest uppercase mb-4 text-sm">Who We Are</p>
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-nura text-primary leading-tight">
                 Building <br />
                 <span className="text-secondary">Digital</span> <br />

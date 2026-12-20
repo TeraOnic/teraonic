@@ -4,29 +4,30 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-5ZP2P8BN');</script>
+  <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  (function(){var loaded=false;function load(){if(loaded)return;loaded=true;var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-5ZP2P8BN';document.head.appendChild(j);}
+  if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:3000});}else{window.addEventListener('load',function(){setTimeout(load,1500);});}})();</script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TeraOnic Software Solutions | Custom Software, Web &amp; Mobile Development</title>
-  <meta name="description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for growing businesses. Based in Islamabad, Pakistan." />
+  <title>TeraOnic | Custom Software, Web &amp; Mobile App Development</title>
+  <meta name="description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for businesses. Based in Islamabad, Pakistan." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#2c2c2c" />
+  <meta name="theme-color" content="#111827" />
   <link rel="canonical" href="https://teraonic.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TeraOnic Software Solutions" />
-  <meta property="og:title" content="TeraOnic Software Solutions | Custom Software, Web &amp; Mobile Development" />
-  <meta property="og:description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for growing businesses. Based in Islamabad, Pakistan." />
+  <meta property="og:title" content="TeraOnic | Custom Software, Web &amp; Mobile App Development" />
+  <meta property="og:description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for businesses. Based in Islamabad, Pakistan." />
   <meta property="og:url" content="https://teraonic.com/" />
   <meta property="og:image" content="https://teraonic.com/logo.png" />
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="TeraOnic Software Solutions | Custom Software, Web &amp; Mobile Development" />
-  <meta name="twitter:description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for growing businesses. Based in Islamabad, Pakistan." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TeraOnic | Custom Software, Web &amp; Mobile App Development" />
+  <meta name="twitter:description" content="TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for businesses. Based in Islamabad, Pakistan." />
   <meta name="twitter:image" content="https://teraonic.com/logo.png" />
   <script type="application/ld+json">
   {
@@ -36,8 +37,8 @@
     "url": "https://teraonic.com/",
     "logo": "https://teraonic.com/logo.png",
     "image": "https://teraonic.com/logo.png",
-    "description": "TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for growing businesses.",
-    "email": "muhammad.taqi@teraonic.com",
+    "description": "TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for businesses.",
+    "email": "info@teraonic.com",
     "telephone": "+92 321 9747270",
     "address": {
       "@type": "PostalAddress",
@@ -51,8 +52,7 @@
     ]
   }
   </script>
-  <!-- Elfsight Google Reviews -->
-  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <!-- Elfsight Google Reviews script is loaded lazily by the Testimonials component (homepage only) -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -64,6 +64,33 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZP2P8BN"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <!-- Netlify Forms detection twin: keep field names in sync with the React contact form. -->
+  <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contact" />
+    <input type="hidden" name="Type" value="Contact Us" />
+    <input name="bot-field" />
+    <input type="text" name="First Name" />
+    <input type="text" name="Last Name" />
+    <input type="email" name="Email" />
+    <select name="projectType">
+      <option value=""></option>
+      <option value="Website">Website</option>
+      <option value="Mobile app">Mobile app</option>
+      <option value="Custom software">Custom software</option>
+      <option value="UI/UX design">UI/UX design</option>
+      <option value="AI solution">AI solution</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+    <select name="budget">
+      <option value=""></option>
+      <option value="Under $1,000">Under $1,000</option>
+      <option value="$1,000–$3,000">$1,000–$3,000</option>
+      <option value="$3,000–$5,000">$3,000–$5,000</option>
+      <option value="$5,000+">$5,000+</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+    <textarea name="Message"></textarea>
+  </form>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

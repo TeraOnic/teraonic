@@ -2,31 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, animate } from "framer-motion";
 import ProjectCard from "../project-card/project-card.component.jsx";
 
-import WingManDepo from "../../assets/projects/WingManDepo.webp";
-import TeraOnicMockup from "../../assets/projects/TeraOnicMockup.webp";
-import AXEMockup from "../../assets/projects/AXE.webp";
-import Coffee from "../../assets/projects/Coffee.webp";
-import AUTransport from "../../assets/projects/AUTransport.webp";
-import AppSignup from "../../assets/projects/AppSignup.webp";
-import ShoesStore from "../../assets/projects/ShoesStore.webp";
-import FreshBerryUAE from "../../assets/projects/FreshBerryUAE.webp";
-import HealthCare from "../../assets/projects/HealthCare.webp";
-import Newvative from "../../assets/projects/Newvative.webp";
-import TShirtShop from "../../assets/projects/TShirtShop.webp";
-
-const projectsData = [
-  { picture: TeraOnicMockup, title: "TeraOnic Website", category: "Web Development", caseStudyUrl: "/projects/teraonic-website", visitUrl: "https://teraonic.com" },
-  { picture: WingManDepo, title: "Fly Boys Depo", category: "Web Development", caseStudyUrl: "/projects/fly-boys-depo", visitUrl: "https://flyboysdepo.com" },
-  { picture: FreshBerryUAE, title: "Fresh Berry UAE", category: "UI/UX Design", caseStudyUrl: "/projects/fresh-berry-uae", visitUrl: "https://freshberryuae.com" },
-  { picture: HealthCare, title: "HealthCare Web", category: "UI/UX Design", caseStudyUrl: "/projects/healthcare-web", visitUrl: "https://healthcareweb.com" },
-  { picture: Newvative, title: "NewVative", category: "UI/UX Design", caseStudyUrl: "/projects/newvative", visitUrl: "https://newvative.com" },
-  { picture: TShirtShop, title: "T-Shirt Shop", category: "UI/UX Design", caseStudyUrl: "/projects/t-shirt-shop", visitUrl: "https://tshirtshop.com" },
-  { picture: AXEMockup, title: "AXE Website", category: "Re-Design", caseStudyUrl: "/projects/axe-website-redesign", visitUrl: "https://axeredesign.com" },
-  { picture: ShoesStore, title: "Shoes Store", category: "App Design", caseStudyUrl: "/projects/shoes-store", visitUrl: "https://shoesstoreapp.com" },
-  { picture: Coffee, title: "Coffee App", category: "Mobile App", caseStudyUrl: "/projects/coffee-app", visitUrl: "https://coffeeapp.com" },
-  { picture: AUTransport, title: "AU Transport", category: "System App", caseStudyUrl: "/projects/au-transport-system", visitUrl: "https://autransport.com" },
-  { picture: AppSignup, title: "App Signup Flow", category: "UI Component", caseStudyUrl: "/projects/app-signup-flow", visitUrl: "https://signupflow.com" },
-];
+import { projectsData } from "../../projectsData";
 
 export default function Projects() {
   const carouselRef = useRef();
@@ -62,12 +38,13 @@ export default function Projects() {
   return (
     <section className="mb-32 overflow-hidden relative">
       <div className="max-w-[1690px] mx-auto px-4 md:px-8 mb-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-nura text-primary mb-3">Featured Projects</h1>
-        <h2 className="text-gray-500 uppercase tracking-[0.2em] font-medium text-sm">Crafting Digital Experiences</h2>
+        <h2 className="text-4xl md:text-5xl font-nura text-primary mb-3">Featured Projects</h2>
+        <p className="text-gray-500 uppercase tracking-[0.2em] font-medium text-sm">Crafting Digital Experiences</p>
 
         {/* Navigation Buttons */}
         <div className="flex justify-center gap-4 mt-8">
           <button
+            aria-label="Scroll projects left"
             onClick={slideLeft}
             className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
           >
@@ -76,6 +53,7 @@ export default function Projects() {
             </svg>
           </button>
           <button
+            aria-label="Scroll projects right"
             onClick={slideRight}
             className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
           >
@@ -101,7 +79,8 @@ export default function Projects() {
               picture={project.picture}
               title={project.title}
               category={project.category}
-              caseStudyUrl={project.caseStudyUrl}
+              kind={project.kind}
+              description={project.description}
               visitUrl={project.visitUrl}
             />
           ))}
