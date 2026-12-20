@@ -1,43 +1,57 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: Poppins;
-  src: url("/src/assets/fonts/Poppins-Regular.ttf");
-}
-
-@font-face {
-  font-family: Jomhuria;
-  src: url("/src/assets/fonts/Jomhuria-Regular.ttf");
-}
-
-@font-face {
-  font-family: Nura;
-  src: url("/src/assets/fonts/Nura-SemiBold.ttf");
-}
-
+/* Type + palette (2026-12-21): one family, Plus Jakarta Sans, loaded in
+   index.html (400-800, display=swap). Legacy class names font-poppins /
+   font-nura / font-jomhuria are remapped to it so components are untouched.
+   Primary = near-black text + dark surfaces; secondary = logo blue,
+   darkened from #007ddc so white-on-blue and blue-on-white pass WCAG AA. */
 @theme {
   --breakpoint-md: 965px;
 
-  --font-poppins: Poppins;
-  --font-jomhuria: Jomhuria;
-  --font-nura: Nura;
+  --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-poppins: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-jomhuria: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-nura: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-primary: #2c2c2c;
-  --color-secondary: #007ddc;
+  --color-primary: #111827;
+  --color-secondary: #0069b8;
   --color-white: #ffffff;
   --color-black: #000000;
-
-  --color-black: #000000;
-
-  --radius-sm: 6px;
+  /* Muted greys held to AA on white: gray-500 body text was #6b7280 (4.83:1) */
+  --color-gray-400: #6b7280;
+  --color-gray-500: #4b5563;
 
   --radius-sm: 6px;
   --radius-m: 24px;
   --radius-lg: 48px;
 }
 
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* font-nura was a SemiBold-only face, so headings using it carry no
+     weight class; give them a real bold weight + tighter tracking.
+     Explicit font-* weight utilities still win (utilities layer). */
+  .font-nura {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
 #nprogress .bar {
-  background: #007ddc;
+  background: #0069b8;
   /* YouTube-like red */
   height: 2px;
   z-index: 9999;
@@ -79,9 +93,3 @@ html {
   }
 }
 
-/* Hide Elfsight Write Review button */
-[class*="elfsight-app"] [class*="write-review"],
-[class*="elfsight-app"] [class*="WriteReview"],
-[class*="elfsight-app"] a[href*="writereview"] {
-  display: none !important;
-}

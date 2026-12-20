@@ -5,32 +5,7 @@ import "nprogress/nprogress.css";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import ScrollToTop from "./components/ScrollToTop";
-
-const SITE_URL = "https://teraonic.com";
-
-const PAGE_META = {
-  "/": {
-    title:
-      "TeraOnic Software Solutions | Custom Software, Web & Mobile Development",
-    description:
-      "TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for growing businesses. Based in Islamabad, Pakistan.",
-  },
-  "/projects": {
-    title: "Our Projects | TeraOnic Software Solutions",
-    description:
-      "Explore recent software, website and mobile app projects built by TeraOnic Software Solutions.",
-  },
-  "/about": {
-    title: "About Us | TeraOnic Software Solutions",
-    description:
-      "Meet TeraOnic Software Solutions, an Islamabad-based software studio building custom software, websites, mobile apps and UI/UX design.",
-  },
-  "/contact": {
-    title: "Contact Us | TeraOnic Software Solutions",
-    description:
-      "Get in touch with TeraOnic Software Solutions in Islamabad to discuss your custom software, website or mobile app project.",
-  },
-};
+import { getSeo } from "./seo.js";
 
 function setMeta(selector, attribute, value) {
   const element = document.head.querySelector(selector);
@@ -52,17 +27,31 @@ function App() {
     };
   }, [location]);
 
+  // Keep head in sync on client-side navigation. Prerendered HTML already
+  // carries the correct head per route (see prerender.mjs + seo.js).
   useEffect(() => {
-    const meta = PAGE_META[location.pathname] || PAGE_META["/"];
-    const url = `${SITE_URL}${location.pathname}`;
-    document.title = meta.title;
-    setMeta('meta[name="description"]', "content", meta.description);
-    setMeta('link[rel="canonical"]', "href", url);
-    setMeta('meta[property="og:title"]', "content", meta.title);
-    setMeta('meta[property="og:description"]', "content", meta.description);
-    setMeta('meta[property="og:url"]', "content", url);
-    setMeta('meta[name="twitter:title"]', "content", meta.title);
-    setMeta('meta[name="twitter:description"]', "content", meta.description);
+    const seo = getSeo(location.pathname);
+    document.title = seo.title;
+    setMeta('meta[name="robots"]', "content", seo.robots);
+    setMeta('meta[name="description"]', "content", seo.description);
+    setMeta('link[rel="canonical"]', "href", seo.canonical);
+    setMeta('meta[property="og:title"]', "content", seo.title);
+    setMeta('meta[property="og:description"]', "content", seo.description);
+    setMeta('meta[property="og:url"]', "content", seo.canonical);
+    setMeta('meta[name="twitter:title"]', "content", seo.title);
+    setMeta('meta[name="twitter:description"]', "content", seo.description);
+
+    document
+      .head
+      .querySelectorAll("script[data-route-jsonld]")
+      .forEach((node) => node.remove());
+    seo.jsonLd.forEach((data) => {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.dataset.routeJsonld = "true";
+      script.textContent = JSON.stringify(data);
+      document.head.appendChild(script);
+    });
   }, [location.pathname]);
 
   return (

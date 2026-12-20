@@ -30,13 +30,13 @@ const CustomLink = ({ to, children, className, ...props }) => {
   );
 };
 
-const ProjectCard = ({ picture, title, category, caseStudyUrl, visitUrl }) => {
+const ProjectCard = ({ picture, title, category, kind, description, visitUrl }) => {
   const screenshotUrl = visitUrl ? `https://api.microlink.io/?url=${encodeURIComponent(visitUrl + (visitUrl.includes('?') ? '&' : '?') + 'v=1.0.1')}&screenshot=true&embed=screenshot.url` : null;
   const displayImage = picture || screenshotUrl;
 
   return (
     <motion.div
-      className="relative min-w-[320px] sm:min-w-[450px] md:min-w-[600px] h-[220px] sm:h-[300px] md:h-[380px] rounded-3xl overflow-hidden cursor-pointer group border border-white/10 bg-black/20 backdrop-blur-3xl shadow-2xl"
+      className={`relative min-w-[320px] sm:min-w-[450px] md:min-w-[600px] h-[220px] sm:h-[300px] md:h-[380px] rounded-3xl overflow-hidden group border border-white/10 bg-black/20 backdrop-blur-3xl shadow-2xl ${visitUrl ? "cursor-pointer" : "cursor-default"}`}
       whileHover={{ y: -10 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
     >
@@ -71,29 +71,32 @@ const ProjectCard = ({ picture, title, category, caseStudyUrl, visitUrl }) => {
       </div>
 
       {/* Content */}
-      <div className="absolute bottom-0 left-0 w-full p-6 md:p-8 transition-transform duration-500 ease-out transform max-md:-translate-y-12 md:translate-y-4 md:group-hover:-translate-y-16">
-        <span className="inline-block px-2.5 py-0.5 md:px-3 md:py-1 mb-2 md:mb-3 text-[10px] md:text-xs font-medium tracking-wider text-white uppercase bg-primary/20 backdrop-blur-md rounded-full border border-white/10">
-          {category}
-        </span>
+      <div className={`absolute bottom-0 left-0 w-full p-6 md:p-8 transition-transform duration-500 ease-out transform ${visitUrl ? "max-md:-translate-y-12 md:translate-y-4 md:group-hover:-translate-y-16" : ""}`}>
+        <div className="flex flex-wrap gap-2 mb-2 md:mb-3">
+          <span className="inline-block px-2.5 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium tracking-wider text-white uppercase bg-primary/20 backdrop-blur-md rounded-full border border-white/10">
+            {category}
+          </span>
+          {kind && (
+            <span className="inline-block px-2.5 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium tracking-wider text-white uppercase bg-white/15 backdrop-blur-md rounded-full border border-white/20">
+              {kind}
+            </span>
+          )}
+        </div>
         <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
           {title}
         </h3>
+        {description && (
+          <p className="text-sm md:text-base text-white/80 leading-relaxed mb-2 max-w-md">
+            {description}
+          </p>
+        )}
         <div className="w-0 group-hover:w-full h-0.5 bg-secondary transition-all duration-500 ease-in-out"></div>
       </div>
 
-      {/* macOS Dock */}
+      {/* macOS Dock — only when there is a real link to visit */}
+      {visitUrl && (
       <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] sm:w-auto max-w-max flex items-center justify-center gap-2.5 bg-white/10 backdrop-blur-xl border border-white/15 px-3 py-2.5 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) transform max-md:translate-y-0 max-md:opacity-100 max-md:pointer-events-auto md:translate-y-10 md:opacity-0 md:pointer-events-none md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-hover:pointer-events-auto">
-        <CustomLink
-          to={caseStudyUrl}
-          className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white/90 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl transition-all duration-300 cursor-pointer whitespace-nowrap active:scale-95 shadow-inner"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5 text-white/80">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-          </svg>
-          Read Case Study
-        </CustomLink>
-
-        <CustomLink
+<CustomLink
           to={visitUrl}
           className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-secondary/80 hover:bg-secondary border border-white/5 rounded-xl shadow-lg shadow-secondary/20 transition-all duration-300 cursor-pointer whitespace-nowrap active:scale-95"
         >
@@ -103,6 +106,7 @@ const ProjectCard = ({ picture, title, category, caseStudyUrl, visitUrl }) => {
           Visit Link
         </CustomLink>
       </div>
+      )}
     </motion.div>
   );
 };

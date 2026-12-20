@@ -3,7 +3,9 @@ export const fadeIn = (direction = "up", delay = 0) => {
     hidden: {
       y: direction === "up" ? 40 : direction === "down" ? -40 : 0,
       x: direction === "left" ? 40 : direction === "right" ? -40 : 0,
-      opacity: 0,
+      // Content stays visible without JS / scroll triggers (crawlers,
+      // prerendered HTML); the reveal is movement only, never hidden text.
+      opacity: 1,
     },
     show: {
       y: 0,
@@ -42,10 +44,12 @@ export const hoverScale = {
   },
 };
 
+// Scale only — colour is handled by CSS (hover:text-secondary / active
+// class). Setting colour here left an inline style that never reset,
+// so a once-hovered nav link stayed blue on every page.
 export const navLinkHover = {
   hover: {
     scale: 1.1,
-    color: "#007ddc",
     transition: {
       type: "spring",
       stiffness: 300,

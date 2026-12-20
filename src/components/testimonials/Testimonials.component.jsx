@@ -1,8 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [widgetReady, setWidgetReady] = useState(false);
+
+  // Load Elfsight only when the section approaches the viewport.
   useEffect(() => {
-    // Ensure Elfsight platform script is loaded
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoad) return;
     const scriptId = "elfsight-platform-script";
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
@@ -11,41 +35,32 @@ export default function Testimonials() {
       script.async = true;
       document.body.appendChild(script);
     }
-
-    // Enhance card styling & hide "Review us on Google" button across all shadow roots and DOM
-    const applyCustomWidgetStyles = () => {
+    // Detect rendered reviews; until then the fallback stays visible.
+    // Also restore the pre-existing widget styling, including hiding the
+    // "Review us on Google" button inside Elfsight's shadow DOM.
+    const check = () => {
       const widget = document.querySelector(".elfsight-app-9ffcdd95-6d23-4c5a-8dfa-53cbeed9adcb");
       if (!widget) return;
-
-      // Find all nested shadow roots
+      if (widget.children.length > 0) setWidgetReady(true);
       const shadowRoots = [];
-      const traverse = (node) => {
+      const collect = (node) => {
         if (!node) return;
         if (node.shadowRoot) {
           shadowRoots.push(node.shadowRoot);
-          traverse(node.shadowRoot);
+          collect(node.shadowRoot);
         }
-        if (node.children) {
-          Array.from(node.children).forEach(traverse);
-        }
+        if (node.children) Array.from(node.children).forEach(collect);
       };
-      traverse(widget);
-
-      // Hide in standard DOM (if any elements are outside shadow DOM)
-      const normalButtons = widget.querySelectorAll(
-        '[class*="write-review"], [class*="WriteReview"], a[href*="writereview"]'
-      );
-      normalButtons.forEach((btn) => {
-        btn.style.setProperty("display", "none", "important");
-      });
-
-      // Style and hide inside every shadow root
-      shadowRoots.forEach((sr) => {
-        let style = sr.getElementById("custom-card-contrast-styles");
+      collect(widget);
+      widget
+        .querySelectorAll('[class*="write-review"], [class*="WriteReview"], a[href*="writereview"]')
+        .forEach((el) => el.style.setProperty("display", "none", "important"));
+      shadowRoots.forEach((root) => {
+        let style = root.getElementById("custom-card-contrast-styles");
         if (!style) {
           style = document.createElement("style");
           style.id = "custom-card-contrast-styles";
-          sr.appendChild(style);
+          root.appendChild(style);
         }
         style.textContent = `
           .es-review-container,
@@ -71,39 +86,45 @@ export default function Testimonials() {
             display: none !important;
           }
         `;
-
-        // Direct DOM hide inside shadow DOM
-        const srButtons = sr.querySelectorAll(
-          '[class*="write-review"], [class*="WriteReview"], a[href*="writereview"]'
-        );
-        srButtons.forEach((btn) => {
-          btn.style.setProperty("display", "none", "important");
-        });
+        root
+          .querySelectorAll('[class*="write-review"], [class*="WriteReview"], a[href*="writereview"]')
+          .forEach((el) => el.style.setProperty("display", "none", "important"));
       });
     };
-
-    const interval = setInterval(applyCustomWidgetStyles, 250);
+    const interval = setInterval(check, 250);
     const timeout = setTimeout(() => clearInterval(interval), 7000);
-
     return () => {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, []);
+  }, [shouldLoad]);
 
   return (
-    <section className="mb-32 overflow-hidden py-16 relative">
+    <section ref={sectionRef} className="mb-32 overflow-hidden py-16 relative">
       <div className="text-center mb-16 px-4">
-        <h2 className="text-gray-500 uppercase tracking-[0.2em] mb-2 font-medium">Testimonials</h2>
-        <h1 className="text-4xl md:text-5xl font-nura text-primary">Voices of Trust</h1>
-        <p className="text-gray-500 mt-4 max-w-lg mx-auto">See what our partners have to say about their journey with us.</p>
+        <p className="text-gray-500 uppercase tracking-[0.2em] mb-2 font-medium">Testimonials</p>
+        <h2 className="text-4xl md:text-5xl font-nura text-primary">Client reviews</h2>
+        <p className="text-gray-500 mt-4 max-w-lg mx-auto">
+          Reviews from clients on Google.
+        </p>
       </div>
 
       <div className="max-w-[1280px] mx-auto px-4 md:px-8">
-        <div
-          className="elfsight-app-9ffcdd95-6d23-4c5a-8dfa-53cbeed9adcb"
-          data-elfsight-app-lazy
-        ></div>
+        {/* Reserved height prevents layout shift while Elfsight loads. */}
+        <div className="min-h-[340px] md:min-h-[300px]">
+          {shouldLoad && (
+            <div
+              className="elfsight-app-9ffcdd95-6d23-4c5a-8dfa-53cbeed9adcb"
+              data-elfsight-app-lazy
+            ></div>
+          )}
+          {!widgetReady && (
+            <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 text-center">
+              <p className="text-amber-400 text-2xl" aria-hidden="true">★★★★★</p>
+              <p className="text-gray-500">5.0 · Google (3 reviews)</p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

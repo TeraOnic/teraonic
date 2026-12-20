@@ -1,1 +1,3 @@
-/*    /index.html   200
+# All routes are prerendered to static HTML at build time (prerender.mjs),
+# so no SPA catch-all rewrite: Netlify serves each page file directly and
+# unknown URLs get dist/404.html with a real HTTP 404.

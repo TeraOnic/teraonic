@@ -1,14 +1,18 @@
 import { createPortal } from "react-dom";
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { LuX, LuArrowRight, LuPhone } from "react-icons/lu";
+import { LuX, LuArrowRight, LuMail } from "react-icons/lu";
+import { BOOKING_URL } from "../../siteConfig";
 
 export default function Sidebar({ open, onClose }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isCurrent = (path) =>
+    path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
 
   const menuItems = [
     { name: "Home", path: "/" },
-    { name: "Our Projects", path: "/projects" },
+    { name: "Services", path: "/services" },
     { name: "About Us", path: "/about" },
     { name: "Contact Us", path: "/contact" },
   ];
@@ -52,6 +56,9 @@ export default function Sidebar({ open, onClose }) {
     }),
   };
 
+  // Prerendering runs without a DOM; the closed sidebar renders nothing.
+  if (typeof document === "undefined") return null;
+
   return createPortal(
     <AnimatePresence>
       {open && (
@@ -77,8 +84,9 @@ export default function Sidebar({ open, onClose }) {
           >
             <div>
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-xl font-nura text-primary font-bold tracking-wide">MENU</h2>
+                <p className="text-xl font-nura text-primary font-bold tracking-wide">MENU</p>
                 <button
+                  aria-label="Close menu"
                   onClick={onClose}
                   className="p-2 rounded-full hover:bg-gray-100 transition-colors"
                 >
@@ -93,24 +101,21 @@ export default function Sidebar({ open, onClose }) {
                     custom={index}
                     variants={itemVariants}
                   >
-                    <NavLink
+                    <Link
                       to={item.path}
                       onClick={onClose}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between p-4 rounded-xl transition-all duration-300 group ${isActive
-                          ? "bg-secondary/5 text-secondary font-bold"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-primary"
-                        }`
-                      }
+                      aria-current={isCurrent(item.path) ? "page" : undefined}
+                      className={`flex items-center justify-between p-4 rounded-xl transition-all duration-300 group ${isCurrent(item.path)
+                        ? "bg-secondary/5 text-secondary font-bold"
+                        : "text-gray-600 hover:bg-gray-50 hover:text-primary"
+                        }`}
                     >
                       <span className="text-base font-medium group-hover:translate-x-1 transition-transform">{item.name}</span>
                       <LuArrowRight
                         size={18}
-                        className={({ isActive }) =>
-                          isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 text-gray-400"
-                        }
+                        className={isCurrent(item.path) ? "opacity-100" : "opacity-0 group-hover:opacity-100 text-gray-400"}
                       />
-                    </NavLink>
+                    </Link>
                   </motion.div>
                 ))}
               </div>
@@ -123,13 +128,13 @@ export default function Sidebar({ open, onClose }) {
             >
               <button
                 onClick={() => {
-                  navigate("/contact");
+                  navigate(BOOKING_URL);
                   onClose();
                 }}
                 className="w-full bg-secondary text-white py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-primary hover:shadow-lg active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2"
               >
-                <LuPhone size={20} />
-                Book a Call
+                <LuMail size={20} />
+                Free Consultation
               </button>
             </motion.div>
           </motion.div>

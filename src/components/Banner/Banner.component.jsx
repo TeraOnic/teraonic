@@ -1,82 +1,80 @@
-import { motion } from "framer-motion";
-import TechConstellation from "./TechConstellation";
-import PrimaryBtn from "../primary-btn/PrimaryBtn.component";
-import SecondaryBtn from "../secondary-btn/SecondaryBtn.component";
-import Whatsapp from "../../assets/Banner/V-Whatsapp.svg";
-import Mail from "../../assets/Banner/V-Mail.svg";
-import Linkedin from "../../assets/Banner/V-Linkedin.svg";
-import LocationHandle from "../handlers/locationHandle";
-import { useNavigate } from "react-router-dom";
-import { fadeIn, staggerContainer } from "../../utils/motion";
-import { LuPhone } from "react-icons/lu";
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { fadeIn, staggerContainer } from '../../utils/motion';
+import { BOOKING_URL } from '../../siteConfig';
+import { LuMail, LuStar, LuCheck } from 'react-icons/lu';
 
 const Banner = () => {
-  const navigate = useNavigate();
+  const primaryCtaClassName =
+    'bg-secondary text-white p-4 px-6 rounded-xl w-full sm:w-auto text-sm font-poppins hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/30 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 text-center whitespace-nowrap';
 
   return (
     <motion.section
       variants={staggerContainer(0.1, 0.1)}
-      initial="hidden"
-      whileInView="show"
+      initial='hidden'
+      whileInView='show'
       viewport={{ once: true, amount: 0.25 }}
-      className="w-full max-w-[1600px] mx-auto md:px-8 px-4 flex flex-col-reverse lg:flex-row justify-between items-center md:mt-32 mt-24 mb-32 overflow-visible"
+      className='w-full max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-10 md:mt-32 mt-24 mb-24 overflow-visible'
     >
-      {/* Left Content */}
-      <motion.div variants={fadeIn("right", 0.2)} className="max-w-[42rem] md:mb-0 mb-12 flex flex-col gap-6 relative z-10 items-center text-center lg:items-start lg:text-left">
+      <motion.div variants={fadeIn('right', 0.2)} className='w-full max-w-[38rem] flex-1 flex flex-col gap-6 relative z-10 items-center text-center lg:items-start lg:text-left'>
         <div>
-          <h1 className="font-nura md:text-7xl lg:text-7xl text-5xl text-primary leading-tight">
-            TeraOnic
+          <p className='text-secondary font-semibold uppercase tracking-[0.2em] text-xs md:text-sm mb-4'>
+            Custom software · Websites · Mobile apps
+          </p>
+          <h1 className='font-nura text-4xl md:text-5xl lg:text-[3.4rem] text-primary leading-tight'>
+            We build websites and software that help you get more customers.
           </h1>
-          <h2 className="md:text-6xl lg:text-5xl text-4xl font-medium text-gray-800 tracking-wide mt-2">
-            From Code To Impact
-          </h2>
-          <p className="text-gray-600 text-lg lg:text-xl leading-relaxed mt-6 max-w-lg mx-auto lg:mx-0">
-            We build custom software tailored to your business needs — fast, reliable, and beautifully designed.
-            Turning complex challenges into seamless digital solutions.
+          <p className='text-gray-600 text-lg lg:text-xl leading-relaxed mt-6 max-w-lg mx-auto lg:mx-0'>
+            Small studio working with businesses in different countries. You talk directly to the engineer building your product.
           </p>
         </div>
 
-        <div className="flex gap-4 flex-row mt-4 justify-center lg:justify-start">
-          <div className="w-full md:w-auto">
-            <PrimaryBtn
-              onClick={() => navigate("/contact")}
-              text="Book a Call"
-              icon={LuPhone}
-            />
-          </div>
-          <div className="w-full md:w-auto">
-            <SecondaryBtn
-              onClick={() => navigate("/projects")}
-              className="px-8 py-4 w-full md:w-auto"
-              text="See Our Work"
-            />
-          </div>
-        </div>
-
-        {/* Socials moved here to avoid overlap on right */}
-
-        <div className="flex gap-8 md:text-base text-sm mt-8 pt-8 border-t border-gray-200 justify-center lg:justify-start">
-          <div>
-            <h3 className="font-bold text-secondary text-xl">AI</h3>
-            <p className="text-gray-500">Solutions</p>
-          </div>
-          <div className="border-l border-gray-300 pl-8">
-            <h3 className="font-bold text-secondary text-xl">Web & App</h3>
-            <p className="text-gray-500">Development</p>
-          </div>
-          <div className="border-l border-gray-300 pl-8">
-            <h3 className="font-bold text-secondary text-xl">UI/UX</h3>
-            <p className="text-gray-500">Design</p>
-          </div>
+        <div className='flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto justify-center lg:justify-start'>
+          <Link to={BOOKING_URL} className={primaryCtaClassName}>
+            <LuMail size={18} />
+            Free Consultation
+          </Link>
+          <Link
+            to='/services'
+            className='bg-transparent border border-gray-200 text-black rounded-xl text-sm font-poppins hover:bg-white hover:border-secondary hover:text-secondary hover:shadow-md transition-all duration-300 cursor-pointer px-8 py-4 w-full sm:w-auto flex items-center justify-center text-center whitespace-nowrap'
+          >
+            Explore Services
+          </Link>
         </div>
       </motion.div>
 
-      {/* Right Content - Tech Constellation */}
       <motion.div
-        variants={fadeIn("left", 0.4)}
-        className="hidden lg:flex relative flex-col items-center justify-center w-full lg:w-auto min-h-[400px] lg:pl-10"
+        variants={fadeIn('left', 0.4)}
+        className='relative w-full max-w-md lg:w-[24rem] shrink-0'
       >
-        <TechConstellation />
+        <div className='bg-primary text-white rounded-3xl p-6 md:p-8 shadow-2xl shadow-primary/20'>
+          <div className='flex items-center gap-1.5 text-amber-400' aria-label='Rated 5.0 on Google from 3 reviews'>
+            <LuStar size={24} fill='currentColor' />
+            <LuStar size={24} fill='currentColor' />
+            <LuStar size={24} fill='currentColor' />
+            <LuStar size={24} fill='currentColor' />
+            <LuStar size={24} fill='currentColor' />
+            <span className='text-white/90 text-sm font-medium ml-2'>5.0 · Google (3)</span>
+          </div>
+
+          <p className='font-nura text-2xl md:text-3xl leading-snug mt-5'>
+            Free homepage mockup
+          </p>
+
+          <ul className='mt-6 space-y-4 text-sm md:text-base'>
+            <li className='flex items-center gap-3'><span className='w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0'><LuCheck size={18} className='text-secondary' /></span> Fixed quote first</li>
+            <li className='flex items-center gap-3'><span className='w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0'><LuCheck size={18} className='text-secondary' /></span> Reply in 1 business day</li>
+            <li className='flex items-center gap-3'><span className='w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0'><LuCheck size={18} className='text-secondary' /></span> No commitment</li>
+          </ul>
+
+          <Link
+            to={BOOKING_URL}
+            className='mt-7 w-full bg-white text-primary font-medium text-sm font-poppins rounded-xl px-6 py-4 flex items-center justify-center gap-2 hover:bg-white/90 transition-all duration-300 whitespace-nowrap'
+          >
+            <LuMail size={18} />
+            Free Consultation
+          </Link>
+        </div>
       </motion.div>
     </motion.section>
   );
