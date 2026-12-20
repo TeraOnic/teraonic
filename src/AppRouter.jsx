@@ -3,16 +3,20 @@ import Home from "./routes/Home";
 import Layout from "./routes/Layout";
 import About from "./routes/About";
 import Contact from "./routes/Contact";
-import Projects from "./routes/Projects";
+import Services from "./routes/Services";
+import ServiceDetail from "./routes/ServiceDetail";
+import NotFound from "./routes/NotFound";
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="projects" index element={<Projects />} />
+        <Route path="services" element={<Services />} />
+        <Route path="services/:slug" element={<ServiceDetail />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

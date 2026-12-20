@@ -49,7 +49,7 @@ const ToolsAndTechnology = () => {
           Tools and Technologies
         </h2>
         <p className="text-gray-500">
-          Powering your solutions with the latest stack.
+          The tools we use to build websites, apps and software.
         </p>
       </motion.div>
 

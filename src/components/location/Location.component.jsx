@@ -7,8 +7,9 @@ const Location = () => {
   return (
     <section className="relative w-full h-[600px] mt-12 overflow-hidden group">
       {/* Map Background */}
-      <div className="absolute inset-0 w-full h-full grayscale-[100%] group-hover:grayscale-0 transition-all duration-1000 ease-in-out">
+      <div className="absolute inset-0 w-full h-full bg-[#eef4fa] grayscale-[100%] group-hover:grayscale-0 transition-all duration-1000 ease-in-out">
         <iframe
+          title="Map showing TeraOnic Software Solutions in Islamabad"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.8018263653503!2d73.0248221!3d33.7140765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbf789588f29b%3A0xa50edddb550336fe!2sTeraOnic%20Software%20Solutions!5e0!3m2!1sen!2s!4v1754134247620!5m2!1sen!2s"
           allowFullScreen=""
           loading="lazy"
@@ -33,7 +34,7 @@ const Location = () => {
 
           <div className="relative z-10">
             <div>
-              <h3 className="text-secondary tracking-widest uppercase text-xs font-bold mb-2">Our Location</h3>
+              <p className="text-secondary tracking-widest uppercase text-xs font-bold mb-2">Our Location</p>
               <h2 className="text-3xl font-nura text-primary mb-6">Visit Our Office</h2>
             </div>
 
@@ -54,7 +55,7 @@ const Location = () => {
                 </div>
                 <div>
                   <p className="font-bold text-primary">Call Us</p>
-                  <p className="text-sm text-gray-500">+92 321 9747270</p>
+                  <a href="tel:+923219747270" className="text-sm text-gray-500 hover:text-secondary transition-colors">+92 321 9747270</a>
                 </div>
               </div>
 
@@ -64,7 +65,7 @@ const Location = () => {
                 </div>
                 <div>
                   <p className="font-bold text-primary">Email Us</p>
-                  <p className="text-sm text-gray-500">info@teraonic.com</p>
+                  <a href="mailto:info@teraonic.com" className="text-sm text-gray-500 hover:text-secondary transition-colors">info@teraonic.com</a>
                 </div>
               </div>
             </div>
