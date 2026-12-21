@@ -8,6 +8,9 @@ const GetInTouchCard = ({ logo, heading, btnTitle, onClick }) => {
           className="size-32 mb-16 max-[810px]:size-24 max-[520px]:size-20"
           src={logo}
           alt=""
+          aria-hidden="true"
+          width="24"
+          height="24"
         />
         <h2 className="text-2xl font-bold mb-6 max-[720px]:text-xl max-[520px]:text-sm">
           {heading}

@@ -29,12 +29,21 @@ const ContactUs = () => {
       if (host === "localhost" || host === "127.0.0.1" || host === "") {
         throw new Error("Form submissions only work on the live site.");
       }
-      const response = await fetch("/", {
+      const postForm = () => fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(formData).toString(),
         redirect: "manual",
       });
+      let response;
+      try {
+        response = await postForm();
+      } catch (networkError) {
+        // One retry: a dropped QUIC/HTTP3 connection can kill the first
+        // POST before it reaches Netlify (seen live as Failed to fetch).
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        response = await postForm();
+      }
 
       // Strict checks: redirect/error/404 body = not captured. The browser
       // cannot verify Netlify stored it; that is the deploy live-test check.

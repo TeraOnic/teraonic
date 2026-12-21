@@ -4,7 +4,6 @@ import { BOOKING_URL } from "../../siteConfig";
 import { motion, AnimatePresence } from "framer-motion";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { LuMail } from "react-icons/lu";
-import Logo from "../../assets/logo/Logo-TeraOnic.svg";
 import PrimaryBtn from "../primary-btn/PrimaryBtn.component";
 import Sidebar from "../sidebar/Sidebar.component";
 import { navLinkHover } from "../../utils/motion";
@@ -37,9 +36,11 @@ export default function NavigationBar() {
         {/* Logo */}
         <motion.img
           whileHover={{ scale: 1.05 }}
-          src={Logo}
-          alt="TeraOnic Logo"
-          className="w-28 sm:w-32 md:w-36 xl:w-40 shrink-0 cursor-pointer"
+          src="/teraonic-logo.svg"
+          alt="TeraOnic Software Solutions logo"
+          width="838"
+          height="296"
+          className="w-28 sm:w-32 md:w-36 xl:w-40 h-auto shrink-0 cursor-pointer"
           onClick={() => navigate("/")}
         />
 

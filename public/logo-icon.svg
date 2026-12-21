@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TeraOnic logo (final) — teraonic-icon-color-light
+     Editable vector source: open in Illustrator / Figma / Inkscape.
+     Named groups: icon (letter-o / letter-t-bar / data-arc) / wordmark / tagline.
+     Wordmark outlined from Liberation Sans Bold; see *-live-text.svg master.
+     Colours: TeraOnic Blue #007DDC · Deep Navy #0B1F3A · White #FFFFFF
+     Clear space on all sides = height of the T bar stroke x2 (see brand sheet). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 296" width="296" height="296">
+  <title>TeraOnic — teraonic-icon-color-light</title>
+  <g transform="translate(28 28)"><g id="icon" fill="none" stroke="#007DDC" stroke-width="22">
+    <circle id="letter-o" cx="120" cy="120" r="92"/>
+    <path id="letter-t-bar" d="M32 90 H208"/>
+    <path id="data-arc" d="M84 90 C132 94 162 122 162 158 C162 190 144 212 120 212"/>
+  </g></g>
+</svg>

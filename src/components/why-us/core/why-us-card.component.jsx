@@ -13,7 +13,7 @@ const WhyUsCard = ({ logo, heading1, heading2, text }) => {
           className="bg-gray-50 p-6 rounded-full mb-6 group-hover:bg-blue-50 transition-colors duration-300"
           whileHover={{ rotate: 5 }}
         >
-          <img className="w-16 h-16 object-contain" src={logo} alt="" />
+          <img className="w-16 h-16 object-contain" src={logo} alt="" aria-hidden="true" width="64" height="64" />
         </motion.div>
 
         <h3 className="text-xl font-bold mb-4 text-primary group-hover:text-secondary transition-colors duration-300">
