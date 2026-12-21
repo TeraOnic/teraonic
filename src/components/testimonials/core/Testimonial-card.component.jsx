@@ -2,9 +2,10 @@ const TestimonialCard = ({ pic, name, designation, stars, text }) => {
     return (
         <div className="w-[350px] md:w-[450px] p-8 rounded-3xl bg-white/40 backdrop-blur-md border border-white/40 shadow-xl mx-4 flex flex-col justify-between h-[250px] hover:bg-white/60 transition-colors duration-300">
             <div>
-                <div className="flex gap-1 mb-4">
+                <div className="flex gap-1 mb-4" role="img" aria-label={`Rated ${stars} out of 5 stars`}>
                     {[...Array(5)].map((_, i) => (
                         <svg
+                            aria-hidden="true"
                             key={i}
                             className={`w-5 h-5 ${i < stars ? "text-yellow-400" : "text-gray-300"}`}
                             fill="currentColor"
@@ -21,7 +22,7 @@ const TestimonialCard = ({ pic, name, designation, stars, text }) => {
 
             <div className="flex items-center gap-4 mt-6">
                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white">
-                    <img src={pic} alt={name} className="w-full h-full object-cover" />
+                    <img src={pic} alt={name ? `Portrait of ${name}` : ""} width="48" height="48" className="w-full h-full object-cover" />
                 </div>
                 <div>
                     <h4 className="font-bold text-primary">{name}</h4>

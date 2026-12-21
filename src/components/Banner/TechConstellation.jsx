@@ -9,6 +9,18 @@ import JSIcon from "../../assets/tools-and-tech/JS.svg";
 import MongoDBIcon from "../../assets/tools-and-tech/MongoDB.svg";
 import MySqlIcon from "../../assets/tools-and-tech/MySql.svg";
 
+const TECH_NAMES = new Map([
+    [ReactIcon, "React"],
+    [NodeIcon, "Node.js"],
+    [NextIcon, "Next.js"],
+    [DjangoIcon, "Django"],
+    [FigmaIcon, "Figma"],
+    [JSIcon, "JavaScript"],
+    [MongoDBIcon, "MongoDB"],
+    [MySqlIcon, "MySQL"],
+]);
+const techAlt = (icon) => `${TECH_NAMES.get(icon) ?? "Technology"} logo`;
+
 const isBot = typeof window !== "undefined" && (
     /bot|google|baidu|bing|msn|duckduckbot|teoma|slurp|yandex|headless|screenshot|microlink/i.test(window.navigator.userAgent) ||
     window.navigator.webdriver
@@ -54,7 +66,7 @@ const ParallaxIcon = ({ icon, delay, x, y, size = "w-16", mouseX, mouseY, depth 
                     // Hardcoding the positioning translation here to avoid x/y conflict
                 }}
             >
-                <img src={icon} alt="Tech Icon" className="w-full h-full object-contain pointer-events-none" />
+                <img src={icon} alt={techAlt(icon)} className="w-full h-full object-contain pointer-events-none" />
             </motion.div>
         </motion.div>
     );
@@ -92,7 +104,7 @@ const ScatteredIcon = ({ icon, x, y, size, mouseX, mouseY, depth }) => {
                 className={`flex items-center justify-center ${size} p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-lg hover:shadow-secondary/30 transition-shadow -translate-x-1/2 -translate-y-1/2`}
                 whileHover={{ scale: 1.15, rotate: 5, zIndex: 50 }}
             >
-                <img src={icon} alt="icon" className="w-full h-full object-contain" />
+                <img src={icon} alt={techAlt(icon)} className="w-full h-full object-contain" />
             </motion.div>
         </motion.div>
     );
