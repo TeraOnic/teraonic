@@ -95,6 +95,7 @@ export function getSeo(rawPathname) {
             "@type": "ProfessionalService",
             name: "TeraOnic Software Solutions",
             url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/teraonic-software-solutions-logo.png`,
             email: "info@teraonic.com",
           },
         },

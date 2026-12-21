@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="bg-[#f3f4f6] border-t border-gray-200 text-primary">
       <div className="mx-auto max-w-[1280px] py-12 px-6 md:px-10 lg:px-12 flex flex-col md:flex-row items-center font-poppins justify-between gap-10 md:gap-8">
         <div className="max-w-sm text-center md:text-left">
-          <p className="text-lg font-bold font-nura">TeraOnic</p>
+          <img src="/teraonic-logo.svg" alt="TeraOnic Software Solutions logo" width="838" height="296" className="w-40 h-auto mx-auto md:mx-0" />
           <p className="text-sm mt-2 text-gray-600">Custom software, websites and mobile apps.</p>
           <div className="mt-4 flex flex-col gap-1 text-sm text-gray-700">
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-secondary transition-colors">{CONTACT_EMAIL}</a>

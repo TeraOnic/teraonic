@@ -41,7 +41,7 @@ const Location = () => {
             <div className="flex flex-col gap-6">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
-                  <img src={LocationIcon} alt="" className="w-5 h-5 opacity-70" />
+                  <img src={LocationIcon} alt="" aria-hidden="true" width="12" height="16" className="w-5 h-5 opacity-70" />
                 </div>
                 <div>
                   <p className="font-bold text-primary">Islamabad, Pakistan</p>
@@ -51,7 +51,7 @@ const Location = () => {
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
-                  <img src={CallIcon} alt="" className="w-5 h-5 opacity-70" />
+                  <img src={CallIcon} alt="" aria-hidden="true" width="16" height="16" className="w-5 h-5 opacity-70" />
                 </div>
                 <div>
                   <p className="font-bold text-primary">Call Us</p>
@@ -61,7 +61,7 @@ const Location = () => {
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
-                  <img src={MailIcon} alt="" className="w-5 h-5 opacity-70" />
+                  <img src={MailIcon} alt="" aria-hidden="true" width="16" height="16" className="w-5 h-5 opacity-70" />
                 </div>
                 <div>
                   <p className="font-bold text-primary">Email Us</p>

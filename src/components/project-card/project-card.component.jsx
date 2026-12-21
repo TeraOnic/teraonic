@@ -59,7 +59,7 @@ const ProjectCard = ({ picture, title, category, kind, description, visitUrl }) 
         {displayImage ? (
           <motion.img
             src={displayImage}
-            alt={title}
+            alt={title ? `${title} project preview` : "Project preview"}
             className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
             loading="lazy"
           />
