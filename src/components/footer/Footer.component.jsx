@@ -18,6 +18,7 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center md:justify-end gap-x-9 gap-y-4 text-sm font-medium">
           <Link to="/" className="hover:text-secondary transition-colors">Home</Link>
           <Link to="/services" className="hover:text-secondary transition-colors">Services</Link>
+          <Link to="/law-firm-website-design" className="hover:text-secondary transition-colors">Law Firm Websites</Link>
           <Link to="/about" className="hover:text-secondary transition-colors">About Us</Link>
           <Link to="/contact" className="hover:text-secondary transition-colors">Contact Us</Link>
         </div>

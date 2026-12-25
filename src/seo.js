@@ -1,4 +1,5 @@
 import { services, serviceBySlug, servicesIndexFaqs } from "./servicesData.js";
+import { lawFirmFaqs, lawFirmCostFaqs } from "./lawFirmData.js";
 
 export const SITE_URL = "https://teraonic.com";
 
@@ -6,22 +7,36 @@ const STATIC_META = {
   "/": {
     title: "TeraOnic | Custom Software, Web & Mobile App Development",
     description:
-      "TeraOnic Software Solutions builds custom software, websites, mobile apps and UI/UX design for businesses. Based in Islamabad, Pakistan.",
+      "Custom websites, mobile apps and software for businesses in the US and beyond. Free homepage mockup, fixed quote first, reply in one business day.",
   },
   "/services": {
     title: "Web, App & AI Development Services | TeraOnic",
     description:
-      "TeraOnic builds websites, mobile apps and AI features from Islamabad. Message us for a free consultation. Reply within one business day.",
+      "Websites, mobile apps, AI tools and honest software advice from a small studio. Free consultation by message, fixed quote, reply in one business day.",
   },
   "/about": {
     title: "About Us | TeraOnic Software Solutions",
     description:
-      "TeraOnic Software Solutions is a software studio in Islamabad. We build custom software, websites, mobile apps and UI/UX design.",
+      "TeraOnic is a small software studio in Islamabad working with US and international clients. You talk directly to the founder building your product.",
   },
   "/contact": {
     title: "Contact Us | TeraOnic Software Solutions",
     description:
-      "Get in touch with TeraOnic Software Solutions in Islamabad to discuss your custom software, website or mobile app project.",
+      "Leave a message about your website, app or software project. Free consultation, a fixed quote in writing, and a reply within one business day.",
+  },
+  "/law-firm-website-design": {
+    title: "Law Firm Website Design for Solo & Small Firms | TeraOnic",
+    description:
+      "Law firm website design for solo and small US firms. Practice areas, intake forms and a Spanish option. Free homepage mockup, fixed quote first.",
+    faqs: lawFirmFaqs,
+    breadcrumb: "Law Firm Website Design",
+  },
+  "/law-firm-website-cost": {
+    title: "How Much Does a Law Firm Website Cost? | TeraOnic",
+    description:
+      "How much does a law firm website cost in the US? Typical agency ranges, what drives the price, and what a small firm can skip. Free homepage mockup.",
+    faqs: lawFirmCostFaqs,
+    breadcrumb: "Law Firm Website Cost",
   },
 };
 
@@ -35,12 +50,23 @@ export const PRERENDER_ROUTES = [
   "/",
   "/services",
   ...services.map((s) => `/services/${s.slug}`),
+  "/law-firm-website-design",
+  "/law-firm-website-cost",
   "/about",
   "/contact",
 ];
 
 function normalize(pathname) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+}
+
+// Netlify serves every prerendered route as a directory index and 301s the
+// non-trailing-slash form to the trailing-slash form; the sitemap lists
+// trailing-slash URLs. Canonical/og:url/JSON-LD URLs must match that form
+// or they point at a redirect. Homepage stays https://teraonic.com/ .
+function absoluteUrl(pathname) {
+  const clean = normalize(pathname);
+  return clean === "/" ? `${SITE_URL}/` : `${SITE_URL}${clean}/`;
 }
 
 function faqSchema(faqs) {
@@ -63,7 +89,7 @@ function breadcrumbSchema(items) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -81,7 +107,7 @@ export function getSeo(rawPathname) {
       title: service.seoTitle,
       description: service.seoDescription,
       robots: "index, follow",
-      canonical: `${SITE_URL}${pathname}`,
+      canonical: absoluteUrl(pathname),
       jsonLd: [
         {
           "@context": "https://schema.org",
@@ -89,7 +115,7 @@ export function getSeo(rawPathname) {
           name: service.title,
           serviceType: service.serviceType,
           description: service.seoDescription,
-          url: `${SITE_URL}${pathname}`,
+          url: absoluteUrl(pathname),
           areaServed: ["US", "Worldwide"],
           provider: {
             "@type": "ProfessionalService",
@@ -117,12 +143,38 @@ export function getSeo(rawPathname) {
         faqSchema(servicesIndexFaqs),
       );
     }
+    if (meta.faqs) {
+      jsonLd.push(
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: meta.breadcrumb,
+          serviceType: "Law firm website design",
+          description: meta.description,
+          url: absoluteUrl(pathname),
+          areaServed: ["US", "Worldwide"],
+          provider: {
+            "@type": "ProfessionalService",
+            name: "TeraOnic Software Solutions",
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/teraonic-software-solutions-logo.png`,
+            email: "info@teraonic.com",
+          },
+        },
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: meta.breadcrumb, path: pathname },
+        ]),
+        faqSchema(meta.faqs),
+      );
+    }
     return {
       pathname,
       title: meta.title,
       description: meta.description,
       robots: "index, follow",
-      canonical: `${SITE_URL}${pathname === "/" ? "/" : pathname}`,
+      canonical: absoluteUrl(pathname),
       jsonLd,
     };
   }
@@ -132,7 +184,7 @@ export function getSeo(rawPathname) {
     title: NOT_FOUND_META.title,
     description: NOT_FOUND_META.description,
     robots: "noindex, follow",
-    canonical: `${SITE_URL}/404`,
+    canonical: absoluteUrl("/404"),
     jsonLd: [],
   };
 }
