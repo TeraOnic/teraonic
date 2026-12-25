@@ -3,7 +3,7 @@ import notFoundIllustration from "../assets/not-found-illustration.webp";
 
 export default function NotFound() {
   return (
-    <section className="relative z-0 min-h-[calc(100svh-5rem)] px-4 md:px-12 lg:px-20 py-6 md:py-8 overflow-hidden bg-[#f3f6fa] flex items-center justify-center">
+    <section className="relative z-0 min-h-svh px-4 md:px-12 lg:px-20 pt-28 md:pt-32 pb-8 md:pb-10 overflow-hidden bg-[#f3f6fa] flex items-center justify-center">
       <div className="max-w-3xl mx-auto text-center">
         <p className="text-secondary font-bold tracking-widest uppercase mb-1 text-5xl md:text-7xl leading-none">404</p>
         <h1 className="text-2xl md:text-4xl font-nura text-primary mb-2">Page Not Found</h1>
@@ -15,7 +15,7 @@ export default function NotFound() {
           alt="Illustration of a person with a map and compass finding the path back home"
           width="1200"
           height="735"
-          className="w-full max-w-md md:max-w-lg max-h-[34svh] md:max-h-[40svh] object-contain h-auto mx-auto mix-blend-multiply mb-5"
+          className="w-full max-w-md md:max-w-lg max-h-[30svh] md:max-h-[36svh] object-contain h-auto mx-auto mix-blend-multiply mb-5"
         />
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link

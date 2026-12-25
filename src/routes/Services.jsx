@@ -103,6 +103,13 @@ export default function Services() {
               Start with a free consultation
             </Link>
           </p>
+          <p className="text-center text-gray-500 mt-4">
+            Running a law firm?{" "}
+            <Link to="/law-firm-website-design" className="font-semibold text-secondary hover:underline underline-offset-4">
+              Law firm website design
+            </Link>{" "}
+            with a free homepage mockup.
+          </p>
         </section>
 
         {/* How it works — visual journey */}

@@ -31,7 +31,7 @@ export const services = [
       "Designed and built around one job: making it easy to understand what you do and contact you.",
     seoTitle: "Web Development & Design Services | TeraOnic",
     seoDescription:
-      "Custom websites and web apps designed and built by TeraOnic in Islamabad. Free consultation by message. Reply within one business day.",
+      "Custom business websites and web apps, designed around enquiries and built to load fast. Free homepage mockup and fixed quote before you commit.",
     serviceType: "Web development and design",
     chips: ["Responsive", "SEO-ready", "Fast loading", "You own it"],
     whoFor: ["A new business website", "A redesign of a site that gets few enquiries", "A web app, portal or dashboard"],
@@ -82,7 +82,7 @@ export const services = [
       "From first version to store launch. We keep the scope tight, so you ship the core features before the extras.",
     seoTitle: "Mobile App Development Services | TeraOnic",
     seoDescription:
-      "iOS and Android app development by TeraOnic, Islamabad, for US and international clients. Message us for a free consultation. Reply within one business day.",
+      "iOS and Android apps from one codebase, scoped to the core workflow first. Free consultation, written scope and a fixed quote before building starts.",
     serviceType: "Mobile app development",
     chips: ["iOS + Android", "One codebase", "Store-ready", "You own it"],
     whoFor: ["A first app or MVP", "A companion app for your business", "A rebuild of a slow, dated app"],
@@ -133,7 +133,7 @@ export const services = [
       "We pick one narrow, useful job and test it on your real examples before it goes live.",
     seoTitle: "AI Services & Automation | TeraOnic",
     seoDescription:
-      "Practical AI features and automation for websites and apps, built by TeraOnic in Islamabad. Free consultation. Reply within one business day.",
+      "Practical AI for repeat enquiries, document search and data entry, tested on your examples with human checks. Free consultation, reply in one business day.",
     serviceType: "AI services and automation",
     chips: ["Human review", "Your data", "Narrow scope", "Tested first"],
     whoFor: ["Too many repeat enquiries", "Documents nobody can search", "Manual data entry eating hours"],
@@ -184,7 +184,7 @@ export const services = [
       "Tell us what you are trying to build. We reply within one business day with the next steps.",
     seoTitle: "Free Software Consultation | TeraOnic",
     seoDescription:
-      "Not sure what to build or what it should cost? Message TeraOnic for a free consultation. Reply within one business day. No booking needed.",
+      "Not sure what to build or what it should cost? Message TeraOnic for a free consultation. Written next steps within one business day, no booking needed.",
     serviceType: "Software consultation",
     chips: ["Free", "No booking", "Reply in 1 business day", "No obligation"],
     whoFor: ["An idea you're not sure how to scope", "A site or app that needs a second opinion", "A quote you want checked"],
