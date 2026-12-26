@@ -1,3 +1,11 @@
 # All routes are prerendered to static HTML at build time (prerender.mjs),
 # so no SPA catch-all rewrite: Netlify serves each page file directly and
 # unknown URLs get dist/404.html with a real HTTP 404.
+
+# Temporarily paused offerings
+/services/app-development/ /services/ 302
+/services/ai-services/ /services/ 302
+
+# Replaced service pages. Netlify matches both trailing-slash variants.
+/services/web-development/ /law-firm-website-design/ 301
+/services/consultation/ /contact/ 301

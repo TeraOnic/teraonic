@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490">
+  <title>Fictional estate planning website on desktop and mobile</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#d2ddda"/><stop offset=".65" stop-color="#f9e5c5"/><stop offset="1" stop-color="#e9ba86"/>
+    </linearGradient>
+    <g id="valley">
+      <rect width="320" height="290" fill="url(#sky)"/>
+      <circle cx="180" cy="100" r="45" fill="#fff9dd"/>
+      <path fill="#b5bab0" d="M0 118L56 83 122 132 153 122 170 127 243 93 320 131V290H0Z"/>
+      <path fill="#809899" d="M0 159L90 112 146 153 182 147 244 130 320 97V290H0Z"/>
+      <path fill="#496e75" d="M0 132Q40 115 103 157T209 174L320 134V290H0Z"/>
+      <path fill="#284951" d="M0 166Q52 148 128 189T320 163V290H0Z"/>
+      <path fill="#142f39" d="M0 184Q110 248 217 211T320 187V290H0Z"/>
+      <path fill="#ecc595" d="M176 187Q69 195 172 204T173 220Q44 239 122 290H260Q55 243 191 221Q278 211 174 201T176 187"/>
+      <g stroke="#264855" stroke-width="1.5" fill="none"><path d="M91 53q6-2 10 3 3-6 9-6M116 42q4 0 7 3 3-4 7-4M84 69q5-1 8 2 2-5 7-5"/></g>
+    </g>
+    <g id="mark" stroke="#a47441" stroke-width="2" fill="none"><path d="M0 20L10 0 20 20M4 20L14 0 24 20M7 14H18"/></g>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dy="9" stdDeviation="10" flood-color="#0b1f3a" flood-opacity=".2"/></filter>
+  </defs>
+  <rect x="4" y="4" width="712" height="472" rx="32" fill="#edf4fb"/>
+  <g font-family="Arial,sans-serif" fill="#142f39">
+    <rect x="33" y="43" width="617" height="370" rx="10" fill="#fff" filter="url(#shadow)"/>
+    <g fill="#c0cfdd"><circle cx="48" cy="55" r="3"/><circle cx="58" cy="55" r="3"/><circle cx="68" cy="55" r="3"/></g>
+    <rect x="33" y="68" width="617" height="50" fill="#f9f7f2"/>
+    <use href="#mark" x="59" y="83"/>
+    <text x="92" y="98" font-family="Georgia,serif" font-size="16" letter-spacing="1">ALDER VALE LAW</text>
+    <g font-size="10"><text x="329" y="97">Our practice</text><text x="415" y="97">About</text><text x="480" y="97">Contact</text></g>
+    <rect x="544" y="80" width="86" height="26" fill="#173740"/><text x="587" y="97" text-anchor="middle" font-size="10" fill="white">Call our office</text>
+    <rect x="33" y="118" width="617" height="227" fill="#173740"/>
+    <use href="#valley" transform="translate(349 118) scale(.94 .78275)"/>
+    <text x="60" y="159" font-size="10" letter-spacing="2" fill="#eec99b">ESTATE PLANNING · OREGON</text>
+    <g font-family="Georgia,serif" fill="#fff" font-size="31"><text x="59" y="204">A plan for the</text><text x="59" y="242">people you love.</text></g>
+    <text x="60" y="269" font-size="12" fill="#ecf3f1">Wills and trusts for families in Portland.</text>
+    <rect x="60" y="289" width="149" height="33" fill="#f1d3ac"/><text x="78" y="310" font-size="12">Request a callback →</text>
+    <g font-family="Georgia,serif" font-size="16"><text x="61" y="385">Wills</text><text x="204" y="385">Trusts</text><text x="340" y="385">Powers of attorney</text></g>
+    <path stroke="#d6c4aa" d="M170 365v27m139-27v27"/>
+    <g transform="translate(521 151)">
+      <rect width="157" height="299" rx="21" fill="#10252e" filter="url(#shadow)"/>
+      <rect x="5" y="5" width="147" height="289" rx="16" fill="#f9f7f2"/>
+      <use href="#mark" transform="translate(15 20) scale(.57)"/>
+      <text x="34" y="30" font-size="10" font-family="Georgia,serif">ALDER VALE LAW</text>
+      <path d="M130 23h11m-11 5h11" stroke="#142f39"/>
+      <use href="#valley" transform="translate(5 45) scale(.459375 .347)"/>
+      <rect x="5" y="145" width="147" height="118" fill="#173740"/>
+      <g fill="#fff" font-family="Georgia,serif" font-size="17"><text x="16" y="170">A plan for the</text><text x="16" y="191">people you love.</text></g>
+      <text x="16" y="211" font-size="9" fill="#fff">Wills and trusts in Portland.</text>
+      <rect x="16" y="223" width="123" height="26" fill="#f1d3ac"/><text x="30" y="240" font-size="10">Request a callback →</text>
+      <text x="79" y="282" text-anchor="middle" font-size="10">Call our office</text>
+    </g>
+  </g>
+</svg>

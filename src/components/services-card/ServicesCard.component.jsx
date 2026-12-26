@@ -1,36 +1,40 @@
-import { motion } from "framer-motion";
-import { LuArrowRight } from "react-icons/lu";
+import { Link } from "react-router-dom";
+import { LuArrowRight, LuCheck } from "react-icons/lu";
 
-export default function ServicesCard({ title, icon: Icon, description, ctaLabel, ctaHref }) {
+export default function ServicesCard({ title, label, icon, benefits, detailsHref, ctaLabel, ctaHref }) {
+  const Icon = icon;
   return (
-    <motion.div
-      whileHover={{ y: -10, scale: 1.02 }}
-      className="font-poppins w-full max-w-[22rem] h-full bg-white rounded-3xl p-8 flex flex-col items-start gap-4 shadow-sm hover:shadow-lg hover:shadow-secondary/10 hover:border-secondary/30 transition-all duration-300 border border-gray-200 group relative overflow-hidden"
-    >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -mr-16 -mt-16 transition-all duration-500 group-hover:bg-secondary/20"></div>
-
-      <div className="bg-secondary/10 p-4 rounded-2xl group-hover:bg-secondary/15 transition-colors duration-300 relative z-10">
-        <Icon size={32} className="text-secondary transition-colors duration-300" />
+    <article className="group relative flex flex-col rounded-2xl lg:rounded-3xl border border-gray-200 bg-white p-4 sm:p-5 xl:p-7 shadow-sm transition-shadow hover:shadow-md">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="grid place-items-center size-10 lg:size-12 shrink-0 rounded-2xl bg-secondary/10 text-secondary">
+          <Icon size={25} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[13px] font-bold text-secondary tracking-wide uppercase mb-1">{label}</p>
+          <h3 className="text-lg lg:text-xl font-bold text-primary leading-tight tracking-tight text-balance">
+            {detailsHref ? (
+              <Link to={detailsHref} className="inline-flex min-h-11 items-center hover:underline underline-offset-4 focus-visible:underline">
+                {title}
+              </Link>
+            ) : title}
+          </h3>
+        </div>
       </div>
-
-      <h3 className="text-xl font-bold text-gray-900 mt-2 group-hover:text-secondary transition-colors duration-300 relative z-10">
-        {title}
-      </h3>
-
-      <p className="text-gray-600 text-sm leading-relaxed relative z-10">
-        {description}
-      </p>
-
-
-      {ctaLabel && ctaHref && (
-        <a
-          href={ctaHref}
-          className="mt-auto pt-2 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary hover:underline underline-offset-4 transition-colors duration-300 relative z-10"
-        >
-          {ctaLabel}
-          <LuArrowRight size={16} aria-hidden="true" />
-        </a>
-      )}
-    </motion.div>
+      <ul className="space-y-1.5 text-gray-600 text-[15px] lg:text-base leading-normal lg:leading-relaxed mb-3 lg:mb-4">
+        {benefits.map((benefit) => (
+          <li key={benefit} className="flex gap-3">
+            <LuCheck size={18} className="mt-1 shrink-0 text-secondary" aria-hidden="true" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+      <Link
+        to={ctaHref}
+        className="min-h-11 mt-auto pt-3 lg:pt-4 border-t border-gray-100 inline-flex items-center justify-between gap-2 text-sm font-semibold text-secondary hover:underline underline-offset-4"
+      >
+        {ctaLabel}
+        <LuArrowRight size={18} aria-hidden="true" className="shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
+      </Link>
+    </article>
   );
 }

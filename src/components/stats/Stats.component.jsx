@@ -1,41 +1,34 @@
-import { motion } from "framer-motion";
-import {
-    LuUser,
-    LuClipboardCheck,
-    LuKeyRound,
-    LuLifeBuoy,
-} from "react-icons/lu";
+import { Link } from "react-router-dom";
+import { LuUser, LuClipboardCheck, LuKeyRound, LuFileCheck } from "react-icons/lu";
+
+const benefits = [
+  { icon: LuUser, title: "Talk to the founder", detail: "Direct contact", href: "/contact/" },
+  { icon: LuClipboardCheck, title: "You approve each step", detail: "Review before launch", href: "#process" },
+  { icon: LuKeyRound, title: "Full ownership", detail: "Your code and domain", href: "#ownership" },
+  { icon: LuFileCheck, title: "Fixed price", detail: "Agreed in writing", href: "#price" },
+];
 
 export default function Stats() {
-    const stats = [
-        { icon: LuUser, value: "Talk to the founder", label: "You deal with him directly" },
-        { icon: LuClipboardCheck, value: "You approve each step", label: "No surprises at launch" },
-        { icon: LuKeyRound, value: "You own it", label: "Your code and domain" },
-        { icon: LuLifeBuoy, value: "Support included", label: "Help after launch" },
-    ];
-
-    return (
-        <section className="w-full bg-primary/5 py-14 md:py-20">
-            <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-                {stats.map((stat, index) => (
-                    <motion.div
-                        key={stat.value}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        className="flex flex-col items-center"
-                    >
-                        <span className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-3 shadow-sm">
-                            <stat.icon size={24} className="text-secondary" aria-hidden="true" />
-                        </span>
-                        <p className="text-xl md:text-[1.35rem] font-bold text-secondary mb-1.5 text-center leading-tight whitespace-nowrap">
-                            {stat.value}
-                        </p>
-                        <p className="text-gray-600 font-medium text-center">{stat.label}</p>
-                    </motion.div>
-                ))}
-            </div>
-        </section>
-    );
+  return (
+    <section aria-label="Working with TeraOnic" className="bg-secondary/5 border-y border-secondary/10 py-5 lg:py-8">
+      <ul className="mx-auto max-w-[1280px] px-2 sm:px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-4 gap-y-5 text-center">
+        {benefits.map((benefit) => (
+          <li
+            key={benefit.title}
+            className="relative group grid row-span-3 grid-rows-subgrid gap-y-0 justify-items-center px-2 border-secondary/15 even:border-l sm:[&:not(:first-child)]:border-l"
+          >
+            <span className="grid place-items-center size-8 lg:size-10 text-secondary mb-1">
+              <benefit.icon size={23} aria-hidden="true" />
+            </span>
+            <p className="self-center text-balance text-[15px] lg:text-lg xl:text-xl font-bold leading-tight tracking-tight text-secondary">
+              <Link to={benefit.href} className="after:absolute after:inset-0 group-hover:underline underline-offset-4">{benefit.title}</Link>
+            </p>
+            <p className="mt-1.5 text-balance text-[13px] sm:text-sm xl:text-base text-gray-600">
+              {benefit.detail}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }

@@ -125,7 +125,7 @@ export default function TechConstellation() {
 
         window.addEventListener("mousemove", handleMouseMove);
         return () => window.removeEventListener("mousemove", handleMouseMove);
-    }, []);
+    }, [mouseX, mouseY]);
 
     return (
         <div className="relative w-[350px] h-[350px] md:w-[600px] md:h-[600px] flex items-center justify-center perspective-1000">

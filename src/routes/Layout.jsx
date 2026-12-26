@@ -1,50 +1,62 @@
-import { Link, Outlet } from "react-router-dom";
-import { LuMessageCircle } from "react-icons/lu";
+import { trackDirectClick } from "../inquiryEvents";
+import { useEffect, useState } from "react";
+import ScrollToTop from "../components/ScrollToTop";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { EmailRequestProvider } from "../components/EmailRequest";
 import NavigationBar from "../components/navigation-bar/NavigationBar.component";
 import PlaceOrderCard from "../components/PlaceOrderCard/PlaceOrderCard.component";
 import Footer from "../components/footer/Footer.component";
-import { BOOKING_URL, WHATSAPP_URL } from "../siteConfig";
+import WhatsAppLink from "../components/navigation-bar/WhatsAppLink";
+import { FaWhatsapp } from "react-icons/fa";
+import { BOOKING_URL, WHATSAPP_URL, PRERENDER_ROUTES } from "../siteConfig";
+import { useContactSearch } from "../useContactSearch";
 
-export default function Layout() {
+function MobileContactBar() {
+  const { pathname, state } = useLocation();
+  const search = useContactSearch();
+  const onContactPage = /^\/contact\/?$/.test(pathname);
   return (
-    <>
-      <NavigationBar />
-      <Outlet />
-      <PlaceOrderCard />
-      <Footer />
-      {/* Bottom padding on mobile so the sticky CTA bar does not obscure the footer */}
-      <div aria-hidden="true" className="h-[76px] md:hidden bg-[#f3f4f6]" />
-
-      {/* Mobile sticky CTA bar (hidden on md and up) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-gray-200 px-3 py-3 flex gap-3">
-        <Link
-          to={BOOKING_URL}
-          className="flex-1 text-center bg-secondary text-white py-3 rounded-xl font-bold text-[13px] leading-tight"
-        >
+    <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur lg:hidden">
+      <div className="mx-auto flex max-w-xl gap-2 px-3 py-2.5 sm:gap-3">
+        <Link to={BOOKING_URL + (onContactPage ? search : "") + "#inquiry"} state={onContactPage ? state : null}
+          className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-secondary px-2 text-center text-[13px] font-bold text-white hover:bg-primary min-[360px]:text-sm">
           Free Consultation
         </Link>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with TeraOnic on WhatsApp"
-          className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gray-300 text-sm font-bold text-gray-700"
-        >
-          <LuMessageCircle className="w-5 h-5" />
-          WhatsApp
+        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp, the fastest way to reach us"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-gray-300 px-3 text-[13px] font-bold text-gray-700 hover:bg-gray-50 min-[360px]:px-4 min-[360px]:text-sm">
+          <FaWhatsapp className="size-5 shrink-0" aria-hidden="true" />WhatsApp
         </a>
       </div>
+    </div>
+  );
+}
 
-      {/* Desktop WhatsApp float (hidden on mobile; the sticky bar covers WhatsApp there) */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with TeraOnic on WhatsApp"
-        className="hidden md:flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white items-center justify-center shadow-lg hover:scale-105 transition-transform"
-      >
-        <LuMessageCircle className="w-7 h-7" />
-      </a>
+export default function Layout() {
+  const { pathname } = useLocation();
+  const [origin, setOrigin] = useState("");
+  useEffect(() => {
+    if (!/^\/contact\/?$/.test(pathname)) setOrigin(pathname);
+  }, [pathname]);
+  const path = pathname.replace(/\/$/, "") || "/";
+  useEffect(() => {
+    const page = PRERENDER_ROUTES.includes(path) ? pathname : "/404/";
+    const follow = event => trackDirectClick(event, page);
+    document.addEventListener("click", follow);
+    return () => document.removeEventListener("click", follow);
+  }, [path, pathname]);
+  const showRequest = path !== "/contact" && PRERENDER_ROUTES.includes(path);
+  return (
+    <>
+      <ScrollToTop />
+      <a href="#content" className="fixed z-[60] -top-32 focus:top-2 left-2 action">Skip to content</a>
+      <NavigationBar />
+      <EmailRequestProvider>
+        <div id="content" tabIndex={-1} className="outline-none"><Outlet context={origin} /></div>
+        {showRequest && <PlaceOrderCard key={path} path={path} />}
+      </EmailRequestProvider>
+      <Footer />
+      <MobileContactBar />
+      <WhatsAppLink />
     </>
   );
 }
