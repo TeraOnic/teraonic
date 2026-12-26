@@ -1,263 +1,235 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { fadeIn } from "../../utils/motion";
-import { LuMail, LuMessageCircle, LuLinkedin } from "react-icons/lu";
+import { trackInquiry, requestEvents } from "../../inquiryEvents";
+import { useLocation, useOutletContext } from "react-router-dom";
+import { useLayoutEffect, useRef, useState } from "react";
+import { LuCircleCheck } from "react-icons/lu";
+import { CONTACT_EMAIL, PRERENDER_ROUTES } from "../../siteConfig";
+import { useContactSearch } from "../../useContactSearch";
+import DirectContact from "./DirectContact";
+import { deliveryError, sendInquiry, validateField } from "./inquiry";
 
+const homepage = {
+  title: "Free homepage mockup", project: "Website",
+  intro: "Tell us where you practice and which cases you take. We’ll design a sample homepage for your firm at no charge, with no commitment.",
+  fields: ["Practice areas", "Location"], action: "Request my free mockup",
+  confirmation: "Thanks. We received your mockup request.",
+};
+const offers = {
+  homepage,
+  bilingual: { ...homepage, intro: "See how visitors could switch between English and Spanish on your homepage. There’s no commitment.", title: "Free bilingual homepage mockup" },
+  redesign: { ...homepage, intro: "Share your current site so you can compare it with a new homepage design. There’s no commitment.", title: "Free redesign mockup", project: "Website redesign", fields: ["Website", ...homepage.fields] },
+  review: {
+    title: "Free website review", project: "Website redesign",
+    intro: "Send your homepage link. We’ll explain what to keep, where visitors might hesitate and whether you need a redesign.",
+    fields: ["Website"], action: "Request my website review",
+    confirmation: "Thanks. We received your website review request.",
+  },
+  seo: {
+    title: "Free local SEO check", project: "SEO",
+    intro: "Tell us your practice area and location. We’ll use public information to suggest three improvements. No account access needed.",
+    fields: ["Practice areas", "Location", "Website"], action: "Request my free SEO check",
+    confirmation: "Thanks. We received your local SEO request.",
+  },
+  software: {
+    title: "What takes too much time at your firm?", project: "Custom software",
+    intro: "Describe one task, such as finding a case file or following up on an unpaid installment. A fictional example is enough.",
+    fields: ["Message"], action: "Discuss my software needs",
+    confirmation: "Thanks. We received your software inquiry.",
+  },
+  general: {
+    title: "Get a free consultation", project: "",
+    intro: "Tell us what you’d like to change. Muhammad Taqi, our founder, is your direct contact. There’s no commitment.",
+    fields: ["Message"], action: "Request a free consultation",
+    confirmation: "Thanks for getting in touch.",
+  },
+};
 
-const ContactUs = () => {
-  const [status, setStatus] = useState("");
-  const [statusType, setStatusType] = useState("");
+const inputClass = "block w-full mt-2 rounded-xl bg-gray-50 border border-slate-500 aria-invalid:border-red-700 px-4 py-3 text-base font-normal focus:outline-secondary";
+const labels = { Website: "Website address", Location: "City or area you serve", "Practice areas": "Practice areas" };
+
+export default function ContactUs() {
+  const { state } = useLocation();
+  const search = useContactSearch();
+  const origin = useOutletContext();
+  const drafts = useRef({});
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => { setReady(true); }, []);
+  useLayoutEffect(() => {
+    if (ready) document.documentElement.classList.remove("loading-offer");
+  }, [ready]);
+  const params = new URLSearchParams(search);
+  const selection = params.get("mockup") || params.get("project");
+  const key = Object.hasOwn(offers, selection) ? selection : "general";
+  const path = origin || (state?.fromSeoPage ? "/services/law-firm-seo/" : state?.fromPracticePage ? "/services/legal-practice-management/" : "");
+  const page = ready && path && PRERENDER_ROUTES.includes(path.replace(/\/$/, "") || "/") ? path : "/contact/";
+  return <Inquiry ready={ready} key={key} kind={key} offer={offers[key]} source={state} page={page} drafts={drafts} />;
+}
+
+function Inquiry({ ready, offer, kind, source, page, drafts }) {
+  const seo = offer === offers.seo;
+  const software = offer === offers.software;
+  const topics = ["Payments", "Case files", "Deadlines", "Other"];
+  const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState(false);
+  const started = useRef(false);
+  const panel = useRef(null);
+  const errorPanel = useRef(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fallbackHref, setFallbackHref] = useState("");
 
+  function track(event) {
+    trackInquiry(event, page, kind, "contact");
+  }
+
+  function remember({ target }) {
+    if (!started.current) {
+      track("contact_form_start");
+      started.current = true;
+    }
+    drafts.current[target.name] = target.value;
+    if (errors[target.name]) setErrors({ ...errors, [target.name]: validateField(target) });
+    if (fallbackHref) setFallbackHref("");
+  }
+
+  function fieldProps(name) {
+    const id = name.replaceAll(" ", "-");
+    return {
+      name, defaultValue: drafts.current[name] || "",
+      "aria-invalid": errors[name] ? true : undefined,
+      "aria-describedby": errors[name] ? id + "-error" : undefined,
+    };
+  }
+  function errorFor(name) {
+    return errors[name] && <span className="block mt-1 text-red-800" id={name.replaceAll(" ", "-") + "-error"}>{errors[name]}</span>;
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const form = e.currentTarget;
+    const invalid = {};
+    for (const field of form.querySelectorAll("[required]")) {
+      const error = validateField(field);
+      if (error) invalid[field.name] = error;
+    }
+    setErrors(invalid);
+    const first = Object.keys(invalid)[0];
+    if (first) {
+      requestAnimationFrame(() => form.elements.namedItem(first)?.focus());
+      return;
+    }
+    if (!started.current) {
+      track("contact_form_start");
+      started.current = true;
+    }
     setIsSubmitting(true);
-    setStatus("");
-    setStatusType("");
     setFallbackHref("");
     const formData = new FormData(form);
+    for (const [name, value] of formData) formData.set(name, value.trim());
     formData.set("form-name", "contact");
+    if (software) {
+      const topic = formData.get("topic");
+      if (topic) formData.set("Message", [topic, formData.get("Message")].join("\n"));
+      formData.delete("topic");
+    }
 
-    const subject = encodeURIComponent("Project enquiry via teraonic.com");
-    const body = encodeURIComponent(`Name: ${formData.get("First Name") || ""} ${formData.get("Last Name") || ""}\nEmail: ${formData.get("Email") || ""}\nProject type: ${formData.get("projectType") || "-"}\nBudget: ${formData.get("budget") || "-"}\n\n${formData.get("Message") || ""}`);
-    const mailto = `mailto:info@teraonic.com?subject=${subject}&body=${body}`;
+    const subject = encodeURIComponent(offer.title);
+    const body = encodeURIComponent(`Name: ${formData.get("First Name") || ""} ${formData.get("Last Name") || ""}\nEmail: ${formData.get("Email") || ""}\nProject type: ${formData.get("projectType") || "-"}\n${seo ? "Website, Maps link or firm" : "Website"}: ${formData.get("Website") || "-"}\nPractice areas: ${formData.get("Practice areas") || "-"}\nLocation: ${formData.get("Location") || "-"}\n\n${formData.get("Message") || ""}`);
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
     try {
-      const host = window.location.hostname;
-      if (host === "localhost" || host === "127.0.0.1" || host === "") {
-        throw new Error("Form submissions only work on the live site.");
-      }
-      const postForm = () => fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
-        redirect: "manual",
-      });
-      let response;
-      try {
-        response = await postForm();
-      } catch (networkError) {
-        // One retry: a dropped QUIC/HTTP3 connection can kill the first
-        // POST before it reaches Netlify (seen live as Failed to fetch).
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        response = await postForm();
-      }
-
-      // Strict checks: redirect/error/404 body = not captured. The browser
-      // cannot verify Netlify stored it; that is the deploy live-test check.
-      if (response.type === "opaqueredirect" || response.status >= 300) {
-        throw new Error(`Unexpected form response: ${response.status}`);
-      }
-      const text = await response.text().catch(() => "");
-      if (/Page Not Found/i.test(text)) {
-        throw new Error("Form endpoint returned a 404 page.");
-      }
-
-      setStatus("Thanks. Your message has been submitted. We reply within one business day. If you do not hear back, email info@teraonic.com.");
-      setStatusType("success");
-      form.reset();
-    } catch (error) {
-      console.error(error);
+      await sendInquiry(formData);
+      track("contact_form_success");
+      if (requestEvents[kind]) track(requestEvents[kind]);
+      drafts.current = {};
+      started.current = false;
+      setSuccess(true);
+      requestAnimationFrame(() => panel.current?.querySelector("h1")?.focus());
+    } catch {
+      track("contact_form_error");
       setFallbackHref(mailto);
-      setStatus("Your message could not be sent through the form, so nothing was submitted. Your text is still here. Please send it by email instead:");
-      setStatusType("error");
+      requestAnimationFrame(() => errorPanel.current?.focus());
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className="pt-32 md:pt-36 pb-24 px-4 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
-
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          variants={fadeIn("up", 0.2)}
-          className="glass-panel rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl"
-        >
-          {/* Left Col: Contact Info (Dark Theme) */}
-          <div className="w-full md:w-2/5 bg-primary p-12 text-white relative flex flex-col justify-between overflow-hidden">
-            {/* Decorative Circles */}
-            <div className="absolute top-10 right-10 w-20 h-20 bg-white/5 rounded-full blur-xl"></div>
-            <div className="absolute bottom-10 left-10 w-32 h-32 bg-secondary/20 rounded-full blur-2xl"></div>
-
-            <div className="relative z-10">
-              <h1 className="text-2xl md:text-3xl font-nura mb-4 uppercase tracking-wide leading-tight">Let's Discuss Your <br /> Project</h1>
-              <p className="text-gray-400 mb-8 text-xs md:text-sm leading-relaxed max-w-sm">
-                Tell us what you want to build. We will reply with the next steps.
-              </p>
-
-              <div className="flex flex-col gap-6">
-                {/* Email Item */}
-                <a href="mailto:info@teraonic.com" className="flex items-center gap-4 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-all duration-300 border border-white/5 group-hover:border-secondary/50">
-                    <LuMail className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-1 group-hover:text-secondary transition-colors">Email Us</p>
-                    <p className="font-semibold text-sm md:text-base text-white group-hover:text-secondary transition-colors">info@teraonic.com</p>
-                  </div>
-                </a>
-
-                {/* WhatsApp Item */}
-                <a href="https://wa.me/923219747270" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-all duration-300 border border-white/5 group-hover:border-secondary/50">
-                    <LuMessageCircle className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-1 group-hover:text-secondary transition-colors">WhatsApp</p>
-                    <p className="font-semibold text-sm md:text-base text-white group-hover:text-secondary transition-colors">Chat with us</p>
-                  </div>
-                </a>
-
-                {/* LinkedIn Item */}
-                <a href="https://www.linkedin.com/company/teraonic-software-solutions/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-all duration-300 border border-white/5 group-hover:border-secondary/50">
-                    <LuLinkedin className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-1 group-hover:text-secondary transition-colors">LinkedIn</p>
-                    <p className="font-semibold text-sm md:text-base text-white group-hover:text-secondary transition-colors">Connect with us</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="relative z-10 mt-12 md:mt-auto">
-              <p className="text-xs text-center md:text-left text-gray-600">© 2026 TeraOnic. All rights reserved.</p>
-            </div>
-          </div>
-
-          {/* Right Col: Form */}
-          <div className="w-full md:w-3/5 p-8 md:p-12 bg-white/50 backdrop-blur-sm">
-            <p className="mb-6 text-sm text-gray-600 leading-relaxed">
-              <span className="font-bold text-gray-800">We reply within one business day.</span>{" "}
-              Tell us about your project and we will reply with next steps and schedule a free consultation after our reply. There is no obligation.
-            </p>
-            <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
-              onSubmit={handleSubmit}
-              className="flex flex-col gap-6"
-            >
-              <input type="hidden" name="form-name" value="contact" />
-              <input type="hidden" name="Type" value="Contact Us" />
-              <p className="hidden">
-                <label>
-                  Do not fill this out if you are human:{" "}
-                  <input name="bot-field" />
-                </label>
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">First Name</label>
-                  <input
-                    className="bg-white border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                    name="First Name"
-                    placeholder="John"
-                    required
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Last Name</label>
-                  <input
-                    className="bg-white border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                    name="Last Name"
-                    placeholder="Doe"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-gray-700 ml-1">Email Address</label>
-                <input
-                  className="bg-white border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                  name="Email"
-                  type="email"
-                  placeholder="john@example.com"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="projectType" className="text-sm font-bold text-gray-700 ml-1">Project Type <span className="font-normal text-gray-500">(optional)</span></label>
-                  <select
-                    id="projectType"
-                    className="appearance-none bg-white bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%236b7280%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[position:right_1rem_center] bg-no-repeat border border-gray-200 rounded-xl pl-4 pr-11 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                    name="projectType"
-                    defaultValue=""
-                  >
-                    <option value="">Select one (optional)</option>
-                    <option value="Website">Website</option>
-                    <option value="Mobile app">Mobile app</option>
-                    <option value="Custom software">Custom software</option>
-                    <option value="UI/UX design">UI/UX design</option>
-                    <option value="AI solution">AI solution</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="budget" className="text-sm font-bold text-gray-700 ml-1">Budget Range <span className="font-normal text-gray-500">(optional)</span></label>
-                  <select
-                    id="budget"
-                    className="appearance-none bg-white bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%236b7280%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[position:right_1rem_center] bg-no-repeat border border-gray-200 rounded-xl pl-4 pr-11 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                    name="budget"
-                    defaultValue=""
-                  >
-                    <option value="">Select one (optional)</option>
-                    <option value="Under $1,000">Under $1,000</option>
-                    <option value="$1,000–$3,000">$1,000–$3,000</option>
-                    <option value="$3,000–$5,000">$3,000–$5,000</option>
-                    <option value="$5,000+">$5,000+</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-gray-700 ml-1">Message</label>
-                <textarea
-                  className="bg-white border border-gray-200 rounded-xl px-4 py-3 h-32 resize-none focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                  name="Message"
-                  placeholder="How can we help you?"
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="bg-secondary text-white py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-primary hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 mt-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
-              >
-                {isSubmitting ? "Sending…" : "Send Message"}
-              </button>
-            </form>
-
-            {status && (
-              <p className={`mt-6 text-center text-sm font-medium py-2 rounded-lg ${statusType === "error" ? "text-red-700 bg-red-50" : "text-green-700 bg-green-50"}`}>
-                {status}{" "}
-                {fallbackHref && (
-                  <a href={fallbackHref} className="font-bold underline">Email info@teraonic.com</a>
-                )}
-              </p>
+    <section className="grid md:grid-cols-[40%_60%] rounded-3xl border border-gray-200 overflow-hidden shadow-lg">
+      <div id="inquiry" ref={panel} className="min-w-0 p-5 sm:p-8 lg:p-10 md:col-start-2 md:row-start-1">
+        {success ? <div role="status" className="py-8">
+          <LuCircleCheck aria-hidden="true" className="text-secondary size-12 mb-5" />
+          <h1 tabIndex={-1} className="font-nura text-3xl">{offer.confirmation}</h1>
+          <p className="my-5">We’ll follow up by email.</p>
+          <button className="action" onClick={() => {
+            setSuccess(false);
+            requestAnimationFrame(() => panel.current?.querySelector("input[autocomplete=name]")?.focus());
+          }}>Send another message</button>
+        </div> : <>
+          <h1 className="section-title">{offer.title}</h1>
+          <p className="mt-3 mb-6 text-gray-600 leading-relaxed">{offer.intro}</p>
+          <noscript>
+            <p className="mb-4 text-gray-600">For a free homepage mockup, include your practice areas and location in the message. For a website review, include your website address. For a free SEO check, choose Local SEO and include your practice area, city and firm name or link. For custom software, choose Practice management software and use a fictional example. Leave out client details.</p>
+          </noscript>
+          <form name="contact" method="POST" action="/" onSubmit={handleSubmit} onChange={remember} noValidate={ready} className="min-w-0 space-y-4 text-sm font-semibold wrap-anywhere">
+            <p className="text-xs font-normal text-gray-600">Fields are required unless marked optional.</p>
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="page" value={page} />
+            <input type="hidden" name="Type" value={offer.title} />
+            <input type="hidden" name="Last Name" value="" />
+            <label hidden>Leave blank<input name="bot-field" autoComplete="off" /></label>
+            <label className="block">Name<input className={inputClass} {...fieldProps("First Name")} autoComplete="name" required />{errorFor("First Name")}</label>
+            <label className="block">Email<input className={inputClass} type="email" {...fieldProps("Email")} autoComplete="email" required />{errorFor("Email")}</label>
+            {offer.project ? (
+              <input type="hidden" id="projectType" name="projectType" value={offer.project} />
+            ) : (
+              <label className="block">Project type (optional)
+                <select className={inputClass + " truncate"} id="projectType" {...fieldProps("projectType")}>
+                  <option value="">Select a service</option>
+                  <option value="Website">New law firm website</option>
+                  <option value="Website redesign">Website redesign</option>
+                  <option value="SEO">Local SEO</option>
+                  <option value="Custom software">Practice management software</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
             )}
-          </div>
-        </motion.div>
+            {software && <label className="block">Topic (optional)
+              <select className={inputClass} name="topic" defaultValue={drafts.current.topic || (topics.includes(source?.topic) ? source.topic : "")}>
+                <option value="">Choose a topic</option>
+                {topics.map(topic => <option key={topic}>{topic}</option>)}
+              </select>
+            </label>}
+            {offer.fields.map(field => seo && field === "Website" ? (
+              <label key={field} className="block">Website, Google Maps link or firm name (optional)
+                <input className={inputClass} {...fieldProps("Website")} placeholder="yourfirm.com" />
+              </label>
+            ) : field === "Message" ? (
+              <label key={field} className="block">{software ? "Message" : "What would you like help with?"}
+                {software && <span className="block font-normal text-gray-600 my-2">Use a fictional example. Leave out client names, documents and financial records.</span>}
+                <textarea {...fieldProps("Message")} rows={4} className={inputClass} required placeholder={software ? "We need to see which installments are overdue and who’s following up." : "We need a new website for our family law practice in Dallas."} />{errorFor("Message")}
+              </label>
+            ) : (
+              <label className="block" key={field}>{labels[field]}
+                <input {...fieldProps(field)} className={inputClass} inputMode={field === "Website" ? "url" : "text"} placeholder={field === "Website" ? "yourfirm.com" : undefined} required />{errorFor(field)}
+              </label>
+            ))}
+            <div className="font-normal text-gray-600 leading-relaxed">
+              {!software && <p>Please leave out client names, case details and payment records.</p>}
+              <details className="mt-1">
+                <summary className="text-secondary underline underline-offset-4">How we use your information</summary>
+                <p className="mt-2">We use Netlify Forms to collect your answers and the page you came from so we can respond to your inquiry. For corrections or deletion, email <a className="underline" href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>.</p>
+              </details>
+            </div>
+            <button type="submit" disabled={isSubmitting} className="action w-full sm:w-auto disabled:opacity-60">
+              {isSubmitting ? "Sending…" : fallbackHref ? "Try again" : offer.action}
+            </button>
+            {fallbackHref && <div role="alert" tabIndex={-1} ref={errorPanel} className="text-red-800 rounded-xl bg-red-50 p-4">
+              <p>{deliveryError("delivery")} Your message is still here. Try again or email <a className="underline" href={fallbackHref}>{CONTACT_EMAIL}</a>.</p>
+            </div>}
+          </form>
+        </>}
       </div>
+      <DirectContact />
     </section>
   );
-};
-
-export default ContactUs;
+}

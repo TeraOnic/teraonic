@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "./dist-ssr/entry-server.js";
-import { PRERENDER_ROUTES } from "./src/seo.js";
+import { PRERENDER_ROUTES, socialImageTags } from "./src/seo.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -30,8 +30,8 @@ function setAttr(html, pattern, value) {
   return html.replace(pattern, `$1${escapeAttr(value)}$2`);
 }
 
-function buildPage(url) {
-  const { html, seo } = render(url);
+async function buildPage(url) {
+  const { html, seo } = await render(url);
   let page = template;
 
   page = page.replace(/<title>.*?<\/title>/, `<title>${escapeText(seo.title)}</title>`);
@@ -43,6 +43,11 @@ function buildPage(url) {
   page = setAttr(page, /(<meta property="og:url" content=")[^"]*(")/, seo.canonical);
   page = setAttr(page, /(<meta name="twitter:title" content=")[^"]*(")/, seo.title);
   page = setAttr(page, /(<meta name="twitter:description" content=")[^"]*(")/, seo.description);
+
+  for (const [tag, value] of Object.entries(socialImageTags(seo.pathname))) {
+    const attr = tag.startsWith("og:") ? "property" : "name";
+    page = setAttr(page, new RegExp(`(<meta ${attr}="${tag}" content=")[^"]*(")`), value);
+  }
 
   if (seo.jsonLd.length > 0) {
     const scripts = seo.jsonLd
@@ -62,7 +67,7 @@ function buildPage(url) {
 }
 
 for (const route of PRERENDER_ROUTES) {
-  const page = buildPage(route);
+  const page = await buildPage(route);
   const outFile =
     route === "/" ? join(dist, "index.html") : join(dist, route.slice(1), "index.html");
   mkdirSync(dirname(outFile), { recursive: true });
@@ -72,5 +77,5 @@ for (const route of PRERENDER_ROUTES) {
 
 // Real 404 page (Netlify serves dist/404.html with HTTP 404 for unknown URLs
 // once the catch-all SPA rewrite no longer shadows it — see public/_redirects).
-writeFileSync(join(dist, "404.html"), buildPage("/this-page-does-not-exist"));
+writeFileSync(join(dist, "404.html"), await buildPage("/404"));
 console.log("prerendered /404.html");

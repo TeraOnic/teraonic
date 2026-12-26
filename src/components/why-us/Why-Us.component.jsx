@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { motion } from "framer-motion";
 import { fadeIn, staggerContainer } from "../../utils/motion";
 import {
@@ -19,7 +20,7 @@ const WhyUsCard = ({ icon: Icon, title, description, delay }) => {
       <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -mr-16 -mt-16 transition-all duration-500 group-hover:bg-secondary/20"></div>
 
       <div className="w-14 h-14 rounded-xl bg-primary/5 flex items-center justify-center mb-5 text-primary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 relative z-10">
-        <Icon size={28} aria-hidden="true" />
+        {createElement(Icon, { size: 28, "aria-hidden": true })}
       </div>
       <h3 className="text-xl font-bold font-nura text-primary mb-3 group-hover:text-secondary transition-colors duration-300 relative z-10">
         {title}
@@ -37,7 +38,7 @@ export default function WhyUs() {
       icon: LuUser,
       title: "Talk to the founder",
       description:
-        "You speak directly with the engineer building it.",
+        "Our founder is your direct point of contact.",
     },
     {
       icon: LuClipboardCheck,

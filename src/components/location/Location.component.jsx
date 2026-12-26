@@ -72,7 +72,7 @@ const Location = () => {
 
             <div className="mt-8 pt-6 border-t border-gray-200">
               <div className="flex justify-between items-center text-sm">
-                <span className="font-semibold text-primary">Mon - Fri</span>
+                <span className="font-semibold text-primary">Mon–Fri (PKT)</span>
                 <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">08:00 AM - 04:00 PM</span>
               </div>
               <div className="flex justify-between items-center text-sm mt-2">

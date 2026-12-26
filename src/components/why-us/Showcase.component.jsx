@@ -1,50 +1,67 @@
-import { Link } from "react-router-dom";
-import { LuArrowRight, LuCheck } from "react-icons/lu";
-import { BOOKING_URL } from "../../siteConfig";
-import tailoredSolutions from "../../assets/tailored-solutions.webp";
+import { LuMapPin } from "react-icons/lu";
+import { SEO_URL, SOFTWARE_URL } from "../../siteConfig";
+import FreeMockup from "../free-mockup/FreeMockup.component";
+import PracticePreview from "../services/PracticePreview";
+import searchTraffic from "../../assets/tailored-solutions.webp";
+import BenefitSection, { Illustration } from "./BenefitSection";
 
-// Tailored solutions — short copy, one clean illustration.
+function Payments() {
+  return (
+    <BenefitSection
+      label="Custom practice software"
+      title="See which payments need a follow-up"
+      points={[
+        "Check the balance on each payment plan.",
+        "See when someone last spoke to the client.",
+        "Assign the next reminder to a member of your staff.",
+      ]}
+      href={SOFTWARE_URL}
+      action="Discuss payment tracking"
+    >
+      <PracticePreview />
+    </BenefitSection>
+  );
+}
+
+function LocalSearch() {
+  return (
+    <BenefitSection
+      imageRight
+      label="Local search results"
+      title="See how your practice appears in local searches"
+      points={[
+        "Compare your listing with your website’s office details.",
+        "Check results for a search like “divorce lawyer near me.”",
+        "Get three changes you can make yourself.",
+      ]}
+      href={SEO_URL}
+      action="Get a free SEO check"
+    >
+      <Illustration
+        src={searchTraffic}
+        height={880}
+        alt="Two people reviewing a traffic chart beside a map pin."
+        position="right-[18%] bottom-[12%] w-[13%] rounded-full bg-secondary p-[2.5%] text-white shadow-lg"
+        animation="pin-motion"
+      >
+        <LuMapPin className="size-full" />
+      </Illustration>
+    </BenefitSection>
+  );
+}
+
 export default function Showcase() {
   return (
-    <section className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-12 mb-32">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <div>
-          <h2 className="text-4xl md:text-5xl font-nura text-primary">
-            Built for your business
-          </h2>
-          <p className="text-gray-500 text-lg mt-4 max-w-md">
-            We design it around how your business works. We do not start from a template.
-          </p>
-          <ul className="mt-6 space-y-3 font-medium text-primary">
-            {[
-              "You approve the design first",
-              "Fixed quote before you commit",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-3">
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary/10 shrink-0">
-                  <LuCheck size={14} className="text-secondary" aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <Link
-            to={BOOKING_URL}
-            className="inline-flex items-center gap-2 bg-secondary text-white font-semibold px-8 py-4 rounded-xl hover:opacity-90 transition-opacity mt-8"
-          >
-            Free Consultation
-            <LuArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <img
-          src={tailoredSolutions}
-          alt="Illustration of two people reviewing a growing website and mobile app"
-          width="1320"
-          height="880"
-          loading="lazy"
-          className="w-full h-auto"
-        />
+    <>
+      <div className="border-t border-gray-100 py-7 lg:py-16">
+        <FreeMockup />
       </div>
-    </section>
+      <div className="bg-secondary/5 py-7 lg:py-16">
+        <LocalSearch />
+      </div>
+      <div className="py-7 lg:py-16">
+        <Payments />
+      </div>
+    </>
   );
 }
