@@ -3,6 +3,13 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    if (/^\/contact\/?$/.test(location.pathname) && /[?&](mockup|project)=/.test(location.search)) {
+      document.documentElement.classList.add("loading-offer");
+      setTimeout(() => document.documentElement.classList.remove("loading-offer"), 2500);
+    }
+  </script>
+  <style>.loading-offer #inquiry { visibility: hidden }</style>
   <!-- Google Tag Manager -->
   <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
   (function(){var loaded=false;function load(){if(loaded)return;loaded=true;var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-5ZP2P8BN';document.head.appendChild(j);}
@@ -10,18 +17,16 @@
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Firm Websites for Solo Attorneys &amp; Small Firms | TeraOnic</title>
-  <meta name="description" content="Website design, redesign and local SEO for solo attorneys and small law firms. Get a free consultation and homepage mockup with no commitment." />
+  <meta name="description" content="TeraOnic builds and redesigns websites for solo attorneys and small law firms. Get a free homepage mockup for your practice. No commitment." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#111827" />
   <link rel="canonical" href="https://teraonic.com/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/src/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TeraOnic Software Solutions" />
   <meta property="og:title" content="Law Firm Websites for Solo Attorneys &amp; Small Firms | TeraOnic" />
-  <meta property="og:description" content="Website design, redesign and local SEO for solo attorneys and small law firms. Get a free consultation and homepage mockup with no commitment." />
+  <meta property="og:description" content="TeraOnic builds and redesigns websites for solo attorneys and small law firms. Get a free homepage mockup for your practice. No commitment." />
   <meta property="og:url" content="https://teraonic.com/" />
   <meta property="og:image" content="https://teraonic.com/teraonic-software-solutions-logo.png" />
   <meta property="og:image:type" content="image/png" />
@@ -31,13 +36,17 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Law Firm Websites for Solo Attorneys &amp; Small Firms | TeraOnic" />
-  <meta name="twitter:description" content="Website design, redesign and local SEO for solo attorneys and small law firms. Get a free consultation and homepage mockup with no commitment." />
+  <meta name="twitter:description" content="TeraOnic builds and redesigns websites for solo attorneys and small law firms. Get a free homepage mockup for your practice. No commitment." />
   <meta name="twitter:image" content="https://teraonic.com/teraonic-software-solutions-logo.png" />
   <meta name="twitter:image:alt" content="TeraOnic Software Solutions logo" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
+    "@id": "https://teraonic.com/#organization",
+    "alternateName": "TeraOnic",
+    "foundingDate": "2025",
+    "founder": { "@type": "Person", "@id": "https://teraonic.com/about/#founder", "name": "Muhammad Taqi", "jobTitle": "Software Engineer" },
     "name": "TeraOnic Software Solutions",
     "url": "https://teraonic.com/",
     "logo": "https://teraonic.com/teraonic-software-solutions-logo.png",
@@ -45,11 +54,16 @@
     "description": "TeraOnic Software Solutions offers law firm website design, redesign, SEO and custom legal practice management software.",
     "email": "info@teraonic.com",
     "telephone": "+92 321 9747270",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+92 321 9747270",
+      "email": "info@teraonic.com"
+    },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Fazaia Medical College, E-9/4 E-9",
+      "streetAddress": "AUBIC, Air University, Sector E-9",
       "addressLocality": "Islamabad",
-      "postalCode": "44230",
       "addressCountry": "PK"
     },
     "sameAs": [
@@ -57,13 +71,15 @@
     ]
   }
   </script>
-  <!-- Elfsight Google Reviews script is loaded lazily by the Testimonials component (homepage only) -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
   <link rel="manifest" href="/site.webmanifest?v=3" />
+  <noscript>
+    <style>.hero-entrance > div { transform: none !important; }</style>
+  </noscript>
 </head>
 
 <body>
@@ -87,15 +103,18 @@
       <option value="Custom software">Custom practice management software</option>
       <option value="Not sure yet">Not sure yet</option>
     </select>
-    <select name="budget">
-      <option value=""></option>
-      <option value="Under $1,000">Under $1,000</option>
-      <option value="$1,000–$3,000">$1,000–$3,000</option>
-      <option value="$3,000–$5,000">$3,000–$5,000</option>
-      <option value="$5,000+">$5,000+</option>
-      <option value="Not sure yet">Not sure yet</option>
-    </select>
+    <input name="Website" />
+    <input name="Practice areas" />
+    <input name="page" />
+    <input name="Location" />
     <textarea name="Message"></textarea>
+  </form>
+  <form name="email-follow-up" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="email-follow-up" />
+    <input name="bot-field" />
+    <input type="email" name="email" />
+    <input name="source" />
+    <input name="page" />
   </form>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>

@@ -3,14 +3,19 @@ import AppRouter from "./AppRouter";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
 import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import ScrollToTop from "./components/ScrollToTop";
-import { getSeo } from "./seo.js";
+import { useEffect, useRef } from "react";
 
-function setMeta(selector, attribute, value) {
-  const element = document.head.querySelector(selector);
-  if (element) element.setAttribute(attribute, value);
-}
+// Read before React mounts. Static pages already include their complete head.
+const initialPath = typeof document !== "undefined" && document.getElementById("root")?.hasChildNodes()
+  ? window.location.pathname
+  : null;
+
+// Keep the visual loader decorative without NProgress's invalid ARIA roles.
+NProgress.configure({
+  barSelector: ".bar",
+  spinnerSelector: ".spinner",
+  template: '<div class="bar" aria-hidden="true"><div class="peg"></div></div><div class="spinner" aria-hidden="true"><div class="spinner-icon"></div></div>',
+});
 
 function App() {
   const location = useLocation();
@@ -27,36 +32,20 @@ function App() {
     };
   }, [location]);
 
-  // Keep head in sync on client-side navigation. Prerendered HTML already
-  // carries the correct head per route (see prerender.mjs + seo.js).
+  const headPath = useRef(initialPath);
   useEffect(() => {
-    const seo = getSeo(location.pathname);
-    document.title = seo.title;
-    setMeta('meta[name="robots"]', "content", seo.robots);
-    setMeta('meta[name="description"]', "content", seo.description);
-    setMeta('link[rel="canonical"]', "href", seo.canonical);
-    setMeta('meta[property="og:title"]', "content", seo.title);
-    setMeta('meta[property="og:description"]', "content", seo.description);
-    setMeta('meta[property="og:url"]', "content", seo.canonical);
-    setMeta('meta[name="twitter:title"]', "content", seo.title);
-    setMeta('meta[name="twitter:description"]', "content", seo.description);
-
-    document
-      .head
-      .querySelectorAll("script[data-route-jsonld]")
-      .forEach((node) => node.remove());
-    seo.jsonLd.forEach((data) => {
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.dataset.routeJsonld = "true";
-      script.textContent = JSON.stringify(data);
-      document.head.appendChild(script);
+    if (headPath.current === location.pathname) return;
+    let active = true;
+    import("./updateHead.js").then(({ updateHead }) => {
+      if (!active) return;
+      updateHead(location.pathname);
+      headPath.current = location.pathname;
     });
+    return () => { active = false; };
   }, [location.pathname]);
 
   return (
     <>
-      <ScrollToTop />
       <AppRouter />
     </>
   );

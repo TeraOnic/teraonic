@@ -5,3 +5,7 @@
 # Temporarily paused offerings
 /services/app-development/ /services/ 302
 /services/ai-services/ /services/ 302
+
+# Replaced service pages. Netlify matches both trailing-slash variants.
+/services/web-development/ /law-firm-website-design/ 301
+/services/consultation/ /contact/ 301

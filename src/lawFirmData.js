@@ -3,51 +3,62 @@
 
 export const lawFirmFaqs = [
   {
-    question: "We have no website at all. Where do we start?",
-    answer:
-      "Send us your practice areas, the towns you serve and how clients should reach you. We design a homepage concept first, free, so you can see the direction before you commit to anything.",
+    question: "What do you need for my free homepage mockup?",
+    answer: "Send your name, email, practice areas and the cities or towns you serve. You can start without a domain, logo or finished copy.",
   },
   {
-    question: "Our old domain stopped working. Can you help?",
-    answer:
-      "Usually, yes. If the domain is still yours, we point it at the new site. If it has expired or sits with an old provider, we help you recover it or set up a clean replacement, and we keep your Google listing pointing at the right address.",
+    question: "How can I tell if the homepage design works for my firm?",
+    answer: "Show the mockup to someone unfamiliar with your practice. Ask which cases you take, where you work and how they’d contact you. If they have to guess, tell us what was unclear. You can decline the design without paying.",
   },
   {
-    question: "Is the homepage mockup really free?",
-    answer:
-      "Yes. The mockup is free and there is no obligation to continue. If you like it, we agree a written scope and a fixed quote before building the full site.",
+    question: "What pages does a solo attorney need?",
+    answer: "Start with a homepage, an attorney profile, a page for each main practice area and a contact page. If you have more than one office, a page for each location can help clients find the right one.",
   },
   {
-    question: "Can the site be in English and Spanish?",
-    answer:
-      "Yes. We can build the key pages in both languages, with a clear language switch and contact forms in each. You approve the Spanish wording before launch.",
+    question: "Do I need professional photos or a logo?",
+    answer: "No. We can start with your firm’s name and plan where a portrait would go. If you have a headshot or logo, you can share it when we discuss the design.",
   },
   {
-    question: "Who owns the website and domain?",
-    answer:
-      "You do. The domain, hosting accounts and code are handed over in your name at launch, so you are never locked in with us.",
+    question: "Who writes my law firm website content?",
+    answer: "Give us notes about your practice. We’ll help organize them into pages and agree on who writes each one before we quote. You review your credentials and approve the legal wording before launch.",
+  },
+  {
+    question: "Is SEO included in the website design?",
+    answer: "We set up page titles, headings and links between pages. Ongoing keyword research, local search work and content updates are separate services.",
+  },
+  {
+    question: "Can I keep my existing domain?",
+    answer: "Yes, if you still control it. If it expired or a previous provider registered it, we’ll help you check your options before planning a move.",
+  },
+  {
+    question: "Who owns my website, and what will I pay after launch?",
+    answer: "You own the website code and control your domain and hosting accounts. Domain renewals and hosting can carry recurring fees. We identify those costs and any third-party licenses before you approve the work.",
+  },
+  {
+    question: "What affects the launch schedule?",
+    answer: "The number of pages, the availability of bios and photos, translation reviews and access to your domain all affect timing. Let us know if you’re planning around an office opening.",
+  },
+  {
+    question: "Can we edit the website ourselves after launch?",
+    answer: "Tell us which changes you want to make, such as updating office hours or adding attorney bios. We’ll discuss editing access before choosing the platform and specify which updates we’ll handle in the quote.",
   },
 ];
 
 export const lawFirmCostFaqs = [
   {
-    question: "How much does a law firm website cost?",
-    answer:
-      "In the US, a basic site from a freelancer or small studio often lands between $1,500 and $7,500. Law-firm marketing agencies commonly quote $5,000 to $25,000 or more, usually with a monthly contract attached. Your price depends on pages, design work and features such as intake forms or a Spanish version.",
+    question: "Is a lower upfront price always cheaper?",
+    answer: "Add the setup fee and all required monthly and annual charges. For example, a hypothetical $150 monthly plan with no setup fee costs $1,800 in year one and $5,400 over three years if the rate stays the same. Check what you keep if you cancel.",
   },
   {
-    question: "Why do quotes for the same website vary so much?",
-    answer:
-      "Because they are rarely the same website. One quote may cover five pages and a contact form. Another may bundle copywriting, photography, search marketing and a year of support. Ask each provider to list exactly what is included, in writing.",
+    question: "Can I reduce the cost by writing my own pages?",
+    answer: "Ask for a quote with and without copywriting. Supplying approved attorney bios, photos and practice descriptions can reduce the work. Check whether editing and uploading are included.",
   },
   {
-    question: "What does a small firm actually need on day one?",
-    answer:
-      "A homepage that says who you help, a page for each main practice area, an attorney profile, and a contact page with click-to-call and a short intake form. Most firms can skip chat widgets, client portals and large blog packages until enquiries prove they are needed.",
+    question: "Do I need to pay for a full redesign?",
+    answer: "If your pages are current but calls and inquiries have dropped, test the phone links and contact form first. Fixing one broken step may be enough.",
   },
   {
-    question: "What will TeraOnic charge for our firm's website?",
-    answer:
-      "We do not publish a one-price-fits-all figure, because a five-page site and a bilingual site with intake are different jobs. You see a free homepage mockup first, then a written scope and a fixed quote before you commit.",
+    question: "What does TeraOnic charge for a consultation?",
+    answer: "The consultation and homepage mockup are free, with no commitment. You can review a written quote before deciding whether to proceed.",
   },
 ];

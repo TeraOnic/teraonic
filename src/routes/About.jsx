@@ -1,222 +1,128 @@
-import {
-  LuUser,
-  LuClipboardCheck,
-  LuEye,
-  LuKeyRound,
-  LuMessagesSquare,
-  LuStar,
-  LuCheck,
-} from "react-icons/lu";
-import builtWithYou from "../assets/about-built-with-you.webp";
-import {
-  TrustChips,
-  CtaButton,
-  SectionHeading,
-  ProcessJourney,
-} from "../components/services/ServicePageBits";
+import { createElement } from "react";
+import { Link } from "react-router-dom";
+import { LuArrowRight, LuClipboardCheck, LuKey, LuLifeBuoy, LuMonitorCheck } from "react-icons/lu";
+import { Breadcrumb } from "../components/services/ServicePageBits";
+import Testimonials from "../components/testimonials/Testimonials.component";
+import { BOOKING_URL, CONTACT_EMAIL, MOCKUP_URL, WHATSAPP_URL } from "../siteConfig";
 
-const values = [
-  {
-    icon: LuUser,
-    title: "Talk to the founder",
-    text: "You deal directly with the engineer building your product.",
-  },
-  {
-    icon: LuClipboardCheck,
-    title: "Fixed quote first",
-    text: "Scope and price agreed in writing before work starts. No hourly surprises.",
-  },
-  {
-    icon: LuEye,
-    title: "You approve each step",
-    text: "Design first, then build. Nothing moves ahead without your sign-off.",
-  },
-  {
-    icon: LuKeyRound,
-    title: "You own everything",
-    text: "Code, domain and accounts in your name, handed over at launch.",
-  },
+const wrap = "mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12";
+const heading = "section-title";
+const label = "font-bold uppercase tracking-[0.16em] text-xs text-secondary mb-3";
+const inline = "text-secondary font-semibold underline decoration-secondary/30 underline-offset-4 hover:decoration-current";
+const agreements = [
+  [LuClipboardCheck, "What will the project cost?", "We put the scope, payment stages and fixed price in writing. There are no extra charges for the agreed work. We list hosting and license fees separately so you know what you’ll pay after launch."],
+  [LuMonitorCheck, "What can we review before launch?", "You can try the website on your phone, check the attorney profiles and submit a test inquiry. Your firm approves all legal wording. For custom software, we walk through a fictional case together."],
+  [LuKey, "Who owns the website?", "Your firm owns the website code and controls the domain and hosting accounts. At launch, we hand over access and show you which services need renewing."],
+  [LuLifeBuoy, "What if we need changes later?", "Tell us what you expect to update, such as adding an attorney or opening another office. Before you sign, we’ll agree on which changes support covers and when we’d need to quote separately."],
 ];
 
-const proof = [
-  {
-    icon: LuUser,
-    title: "Talk to the founder directly",
-    text: "No account managers between you and the work.",
-  },
-  {
-    icon: LuClipboardCheck,
-    title: "Fixed quote",
-    text: "Agreed in writing before anything is built.",
-  },
-  {
-    icon: LuMessagesSquare,
-    title: "Free consultation",
-    text: "Talk through your project with no commitment.",
-  },
-  {
-    icon: LuKeyRound,
-    title: "You own it",
-    text: "Code, domain and accounts, all in your name.",
-  },
-];
+function Introduction() {
+  return <header className={wrap + " pt-[5.25rem] lg:pt-28 pb-9 lg:pb-14"}>
+    <Breadcrumb align="left" trail={[{name: "Home", path: "/"}, {name: "About us"}]} />
+    <div className="grid min-[820px]:grid-cols-[1.4fr_1fr] items-center gap-7 lg:gap-16">
+      <div>
+        <h1 className="page-title">About TeraOnic Software Solutions</h1>
+        <div className="space-y-3 text-gray-600 leading-relaxed mt-5 lg:text-lg text-pretty">
+          <p>TeraOnic Software Solutions is a web design and software development company based in Islamabad, Pakistan. Founded in 2025, we now focus on solo attorneys and small law firms in the United States.</p>
+          <p>We design law firm websites and help people find local practices on Google. We also build custom software for the work that follows an inquiry, from assigning a callback to tracking a client’s payment plan.</p>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link to="/services/" className="action">Explore services <LuArrowRight aria-hidden="true" /></Link>
+          <Link to={BOOKING_URL} className={inline + " py-3"}>Free consultation</Link>
+        </div>
+      </div>
+      <aside className="bg-primary text-white rounded-3xl p-6 lg:p-9">
+        <h2 className="font-nura text-2xl mb-4">What we do</h2>
+        <ul className="divide-y divide-white/20">
+          {[
+            ["Law firm website design", "/law-firm-website-design/"],
+            ["Website redesign", "/services/law-firm-website-redesign/"],
+            ["Local SEO for law firms", "/services/law-firm-seo/"],
+            ["Custom practice management software", "/services/legal-practice-management/"],
+          ].map(([name, url]) => <li key={url}>
+            <Link to={url} className="flex items-center justify-between gap-3 py-4 hover:underline underline-offset-4">
+              {name}<LuArrowRight className="shrink-0 text-sky-200" aria-hidden="true" />
+            </Link>
+          </li>)}
+        </ul>
+      </aside>
+    </div>
+  </header>;
+}
 
-const process = [
-  { step: "Message", text: "Tell us what you need." },
-  { step: "Scope & quote", text: "Written scope and a fixed quote to approve." },
-  { step: "Build", text: "Preview links as it comes together." },
-  { step: "Launch", text: "Go live, with support after launch." },
-];
+function Founder() {
+  return <section className="bg-[#eff6fc]" id="founder" aria-labelledby="founder-name">
+    <div className={wrap + " grid min-[820px]:grid-cols-[1.4fr_1fr] gap-6 lg:gap-14 items-center py-9 lg:py-14"}>
+      <div>
+        <p className={label}>Meet our founder</p>
+        <h2 id="founder-name" className={heading}>Muhammad Taqi</h2>
+        <p className="mt-2 font-semibold text-gray-700">Founder &amp; software engineer</p>
+        <div className="mt-5 space-y-4 leading-relaxed text-gray-700 lg:text-lg">
+          <p>Muhammad grew up sketching and painting. Studying software engineering changed how he judged a design. Even a beautiful website can leave someone wondering whether the firm handles their case or how to reach an attorney.</p>
+          <p>He began freelancing in 2024 and founded TeraOnic in 2025 while still a student. He wanted to run his own business and build software that made everyday work easier for the people using it.</p>
+          <p>Muhammad is your direct point of contact. He learns how your office works, makes the technical decisions and oversees development. You review the work with him to check that it solves the problem you started with.</p>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Link className="action" to={BOOKING_URL}>Talk to Muhammad <LuArrowRight aria-hidden="true" /></Link>
+          <a className={inline} href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+        </div>
+      </div>
+      <figure className="w-full max-w-[19rem] min-[820px]:max-w-[24rem] mx-auto">
+        <div className="relative overflow-hidden aspect-[4/5] rounded-3xl bg-slate-800 shadow-md">
+          <img src="/muhammad-taqi-768.webp" width="768" height="1024"
+            srcSet="/muhammad-taqi-360.webp 360w, /muhammad-taqi-768.webp 768w, /muhammad-taqi-1200.webp 1200w"
+            sizes="(min-width: 820px) 546px, 432px" alt="Muhammad Taqi, founder and software engineer at TeraOnic"
+            className="absolute max-w-none w-[142%] left-1/2 -translate-x-1/2 top-[-23%]" />
+        </div>
+      </figure>
+    </div>
+  </section>;
+}
+
+function PracticeFocus() {
+  return <section className={wrap + " py-9 lg:py-14"}>
+    <h2 className={heading}>Why we work with small law firms</h2>
+    <div className="mt-5 grid min-[820px]:grid-cols-2 gap-6 lg:gap-14 text-gray-700 leading-relaxed">
+      <div className="space-y-3">
+        <p>Muhammad worked as an assistant to a US attorney. He saw how much of the attorney’s day went into running the office alongside client work. That experience led us to specialize in law firms in December 2026.</p>
+        <p>We start website projects by asking which questions your office answers over and over. If callers often ask whether you handle custody cases in their county, that answer belongs on your family law page.</p>
+        <Link className={inline} to="/law-firm-website-design/">See what goes into a law firm website</Link>
+      </div>
+      <div className="space-y-3">
+        <p>For software projects, we ask you to walk us through a routine task using a fictional case. For instance, how does the person who takes a call let the attorney know a client needs a reply?</p>
+        <p>Sometimes a shared task list in a tool you already use is enough. We check that first, before recommending a custom build.</p>
+        <Link className={inline} to="/services/legal-practice-management/#payment-example">See a payment tracking example</Link>
+      </div>
+    </div>
+  </section>;
+}
 
 export default function About() {
-  return (
-    <main className="relative overflow-hidden bg-white">
-      {/* Header — split: copy left, visual proof panel right. No illustration. */}
-      <section className="relative bg-[#f3f6fa] px-6 md:px-10 lg:px-12">
-
-        <div className="relative max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center pt-32 md:pt-40 pb-20 md:pb-24">
-          <header className="text-left">
-            <p className="text-secondary text-xs font-bold tracking-[0.25em] uppercase">
-              About TeraOnic
-            </p>
-            <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-primary mt-4">
-              A small studio that works on your project directly.
-            </h1>
-            <p className="text-lg text-gray-500 leading-relaxed mt-5 max-w-xl">
-              We design and redesign law firm websites and build custom software to manage cases, files and payment follow-ups. You talk directly to the founder doing
-              the work.
-            </p>
-            <div className="mt-7">
-              <TrustChips
-                align="left"
-                chips={["Websites", "Redesigns", "Practice management"]}
-              />
-            </div>
-            <div className="mt-8">
-              <CtaButton align="left" />
-            </div>
-          </header>
-
-          {/* Proof panel */}
-          <aside className="relative rounded-[2rem] bg-[#0b2a4a] text-white p-8 md:p-10 shadow-2xl shadow-secondary/20 overflow-hidden">
-            <div className="relative">
-              <div className="flex items-end gap-4">
-                <span className="text-6xl font-bold leading-none tracking-tight">5.0</span>
-                <span className="pb-1">
-                  <span className="flex gap-0.5" aria-label="Rated 5 out of 5">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <LuStar key={i} size={20} className="text-amber-400" fill="currentColor" aria-hidden="true" />
-                    ))}
-                  </span>
-                  <span className="block text-sm text-white/70 mt-1.5">Google rating · 3 reviews</span>
-                </span>
-              </div>
-
-              <ul className="mt-8 divide-y divide-white/10">
-                {proof.map((item) => {
-                  const ItemIcon = item.icon;
-                  return (
-                    <li key={item.title} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
-                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/10 ring-1 ring-white/15 shrink-0">
-                        <ItemIcon size={20} aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="block font-semibold">{item.title}</span>
-                        <span className="block text-sm text-white/70 mt-0.5 leading-relaxed">{item.text}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      {/* What working with us means */}
-      <section className="bg-[#eef4fa] px-6 md:px-10 lg:px-12 py-20 md:py-24">
-        <div className="max-w-[1280px] mx-auto">
-          <SectionHeading variant="index" eyebrow="Why TeraOnic" sub="Written scope, a fixed price, and direct contact.">
-            Why work with us
-          </SectionHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((item, i) => {
-              const ItemIcon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="group relative bg-white rounded-3xl border border-gray-200 shadow-sm p-6 text-center overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-secondary/10 hover:border-secondary/40"
-                >
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span aria-hidden="true" className="absolute top-4 right-5 text-4xl font-bold text-secondary/10 select-none">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="relative inline-flex bg-secondary p-3.5 rounded-2xl shadow-md shadow-secondary/25 transition-transform duration-300 group-hover:scale-110">
-                    <ItemIcon size={24} className="text-white" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-bold text-primary mt-4">{item.title}</h3>
-                  <p className="text-sm text-gray-500 mt-1.5 leading-relaxed">{item.text}</p>
-                </article>
-              );
-            })}
+  return <main className="text-primary">
+    <Introduction />
+    <Founder />
+    <PracticeFocus />
+    <section className={wrap + " pb-9 lg:pb-14"}>
+      <h2 className={heading + " text-center mb-7"}>What you can expect from us</h2>
+      <div className="grid md:grid-cols-2 gap-4">
+        {agreements.map(([icon, title, text]) => <article key={title} className="rounded-2xl p-5 lg:p-7 border border-gray-200 flex items-start gap-4">
+          <span className="shrink-0 rounded-xl bg-secondary/10 text-secondary p-2.5">{createElement(icon, {size: 22, "aria-hidden": true})}</span>
+          <div><h3 className="font-bold text-lg">{title}</h3>
+            <p className="mt-2 leading-relaxed text-gray-600 text-[15px] lg:text-base">{text}</p>
           </div>
+        </article>)}
+      </div>
+      <Link to="/law-firm-website-cost/" className={inline + " mt-5 inline-block"}>How we price website projects</Link>
+      <div className="mt-7 grid md:grid-cols-[1fr_auto] items-center gap-5 bg-primary text-white rounded-3xl p-6 lg:p-9">
+        <div className="max-w-2xl">
+          <h3 className="font-nura text-2xl">What to bring to a free consultation</h3>
+          <p className="mt-3 leading-relaxed text-slate-200">For a website, tell us where you practice and which cases you handle. If you already have a site, send the link. We can prepare a free homepage mockup with no commitment.</p>
+          <p className="mt-3 leading-relaxed text-slate-200">For software, describe one task you’d like to simplify using a fictional example. Leave out client names and case records.</p>
+          <p className="mt-4">No commitment. You can also <a className="underline underline-offset-4" href={WHATSAPP_URL}>message us on WhatsApp</a>.</p>
         </div>
-      </section>
-
-      {/* How we work — visual journey, arrows + line vertically centred */}
-      <section className="relative overflow-hidden bg-white px-6 md:px-10 lg:px-12 py-20 md:py-24">
-        <div className="relative max-w-[1280px] mx-auto">
-          <SectionHeading variant="index" eyebrow="Process" sub="Four steps, with your approval before anything is built.">
-            How we work
-          </SectionHeading>
-          <ProcessJourney process={process} />
-        </div>
-      </section>
-
-      {/* Built with you — bottom split: illustration + copy/CTA.
-          mix-blend-multiply drops the illustration's white background
-          into the page tint, so there is no white box edge. */}
-      <section className="relative overflow-hidden bg-[#eef4fa] px-6 md:px-10 lg:px-12 pt-16 md:pt-20 pb-24 md:pb-32">
-        <div className="relative max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <img
-            src={builtWithYou}
-            alt="Illustration of the founder building a client's website and software at his desk while talking with the client on a video call"
-            width="1200"
-            height="775" 
-            loading="lazy"
-            className="w-full h-auto mix-blend-multiply"
-          />
-          <div className="text-left">
-            <p className="text-secondary text-xs font-bold tracking-[0.25em] uppercase">
-              Start
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-primary mt-3">
-              You see the work as it happens.
-            </h2>
-            <p className="text-gray-500 text-lg leading-relaxed mt-4 max-w-md">
-              You see it take shape and approve each step. You talk directly
-              to the person building it, from the first message to launch.
-            </p>
-            <ul className="mt-6 space-y-3 font-medium text-primary">
-              {[
-                "Preview links as it comes together",
-                "Your sign-off before anything moves ahead",
-                "Support after launch, from the same person",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3">
-                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary/10 shrink-0">
-                    <LuCheck size={14} className="text-secondary" aria-hidden="true" />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <CtaButton align="left" />
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+        <Link className="justify-self-start inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-primary rounded-xl px-4 py-3 text-sm font-bold" to={MOCKUP_URL}>Free homepage mockup <LuArrowRight aria-hidden="true" /></Link>
+      </div>
+    </section>
+    <Testimonials compact heading="What clients say about working with us" />
+  </main>;
 }

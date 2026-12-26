@@ -1,57 +1,53 @@
-import { motion } from "framer-motion";
-import { fadeIn, staggerContainer } from "../../utils/motion";
+import { Link } from "react-router-dom";
 import { FaqList } from "../services/ServicePageBits";
 
 const faqs = [
   {
-    question: "Do you design websites for solo attorneys?",
-    answer: "Yes. We can build a website around your individual practice, with a personal introduction, dedicated practice area pages and a straightforward way to request a consultation.",
-  },
-  {
     question: "Most of my clients come from referrals. Do I still need a website?",
-    answer: "A referral gives someone your name. Your website gives them a place to check your experience, find your contact information and decide whether to get in touch.",
+    answer: "Even with a recommendation, people may compare a few law firm websites before calling. Yours can show them which cases you handle, where you practice and how to reach you.",
   },
   {
-    question: "Can you redesign my website without changing my domain?",
-    answer: "Yes, provided you retain access to your domain. We check your existing pages and plan redirects wherever a page address needs to change.",
+    question: "What do I get with the free homepage mockup?",
+    answer: "We’ll design a sample homepage based on your practice areas and location. You can review it for free. Building the site is a separate decision.",
   },
   {
-    question: "What if my old website has stopped working?",
-    answer: "We can review your domain and hosting situation, identify what’s recoverable and recommend the next steps.",
+    question: "Do I need a redesign or local SEO?",
+    answer: "If people struggle to find you by practice area and city, start with local SEO. If visitors rarely get in touch, check the phone link and contact form before paying for a redesign.",
   },
   {
-    question: "Can my website be in English and Spanish?",
-    answer: "Yes. We can build separate pages and contact forms in both languages. Your firm reviews and approves the wording before publication.",
+    id: "price",
+    question: "How do you decide what my website will cost?",
+    answer: (
+      <>
+        We base your quote on the pages, content and features you need. You get a fixed price in writing with no extra charges for the agreed work. We list separate costs like hosting and domain renewals upfront.{" "}
+        <Link className="text-secondary underline underline-offset-2" to="/law-firm-website-cost/">See what affects law firm website costs.</Link>
+      </>
+    ),
   },
   {
-    question: "Will I own my website?",
-    answer: "Yes. We hand over your website code and relevant accounts at launch. Any third-party services and licensing requirements are explained in advance.",
+    id: "ownership",
+    question: "Will I own my website, domain and accounts?",
+    answer: "Your domain belongs to your firm. At launch we hand over the website code and account access. We’ll identify any third-party licenses before you approve the work.",
   },
   {
-    question: "Is the homepage mockup really free?",
-    answer: "Yes. You’ll receive a homepage design concept for your practice without making a payment. You’re free to decide whether you want to continue.",
+    question: "What if I need changes after launch?",
+    answer: "Tell us which updates you expect to make. We’ll agree on what support the quote covers and what would require a separate quote before work starts.",
+  },
+  {
+    question: "What happens after the free SEO check?",
+    answer: "We’ll send you three suggestions for your website or Google Maps listing. You can use them yourself or ask us to quote the work. There’s no commitment.",
+  },
+  {
+    question: "Can you build software around how my firm works?",
+    answer: "Yes. Describe one task using a fictional case. Leave out client names, documents and payment records. We’ll discuss access and data handling before using real files.",
   },
 ];
 
 export default function Faq() {
   return (
-    <motion.section
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
-      className="max-w-[1690px] mx-auto px-4 md:px-8 mb-32"
-    >
-      <motion.div variants={fadeIn("up")} className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-nura text-primary mb-4">Frequently Asked Questions</h2>
-        <p className="text-gray-500 max-w-2xl mx-auto">
-          Answers to common questions before you start.
-        </p>
-      </motion.div>
-
-      <motion.div variants={fadeIn("up")}>
-        <FaqList faqs={faqs} />
-      </motion.div>
-    </motion.section>
+    <section className="px-4 my-10 lg:my-16">
+      <h2 className="text-3xl md:text-4xl text-center font-nura mb-8">Frequently asked questions</h2>
+      <FaqList faqs={faqs} />
+    </section>
   );
 }

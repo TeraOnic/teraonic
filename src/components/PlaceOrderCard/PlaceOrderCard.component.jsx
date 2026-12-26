@@ -1,65 +1,61 @@
-import PoBack from "../../assets/PlaceOrder/PoBack.png";
-import Group26 from "../../assets/PlaceOrder/Group26.png";
-import { Link, useLocation } from "react-router-dom";
-import { BOOKING_URL, MOCKUP_URL } from "../../siteConfig";
+import EmailRequest from "../EmailRequest";
 
+const consultation = <>Get a free consultation <span className="lg:block">by email.</span></>;
 const closingCopy = {
-  "/": {
-    heading: "What could your firm’s website look like?",
-    message: "Tell us a little about your practice. We’ll prepare a free homepage mockup so you can see our approach before committing.",
-    action: "Get My Free Homepage Mockup",
-    href: MOCKUP_URL,
+  "/about": {
+    title: "Talk with Muhammad about your practice",
+    intro: "Leave your email and tell us about your project when we write back.",
+    note: "Free consultation. No commitment.",
+  },
+  "/services/legal-practice-management": {
+    title: "Walk us through one task",
+    intro: "Leave your email. We’ll help you weigh a change to your current tools against building custom software.",
+    note: "Free consultation. No commitment. Keep client details private.",
+  },
+  "/services/law-firm-seo": {
+    title: "Check your firm’s local visibility",
+    intro: "Leave your email. We’ll ask where you practice and send you three ways to improve your local visibility.",
+    note: "Free SEO check. No call required. No commitment.",
+  },
+  "/services/law-firm-website-redesign": {
+    title: "Get a second opinion on your site",
+    intro: "Leave your email. We’ll ask for your website address, then explain what we’d change and what we’d keep.",
+    note: "Free website review. No call required. No commitment.",
+  },
+  "/law-firm-website-design": {
+    title: "Preview your firm’s homepage",
+    intro: "Leave your email. We’ll get in touch to learn about your practice and discuss your free homepage mockup.",
+    note: "No payment. No commitment.",
+  },
+  "/law-firm-website-cost": {
+    title: "Get a fixed quote for your website",
+    intro: "Leave your email. We’ll ask about the pages and features your firm needs before preparing a fixed quote.",
+    note: "Free consultation. No commitment.",
   },
   "/services": {
-    heading: "Tell us what your practice needs.",
-    message: "Speak directly with our founder about your website or software requirements.",
-    action: "Free Consultation",
-    href: "/contact/",
+    intro: "Leave your email. When we reach out, tell us what you need and we’ll help you choose where to start.",
   },
 };
 
-const PlaceOrderCard = () => {
-  const { pathname } = useLocation();
-  const copy = closingCopy[pathname.replace(/\/$/, "") || "/"];
-
+export default function PlaceOrderCard({ path }) {
+  const { title = consultation, intro, note = "No call required. No commitment." } = closingCopy[path] ?? {
+    intro: "We’ll help you decide what to improve first, from your website to the way you track payments.",
+  };
   return (
-    <div className="bg-[#f3f4f6]">
+    <section id="consultation" tabIndex={-1} className="bg-[#f3f4f6]" aria-labelledby="consultation-heading">
       <div
-        className="bg-primary rounded-b-[50px] w-full h-auto min-h-[561px] bg-no-repeat bg-right flex flex-col justify-center items-center px-4 sm:px-6 lg:px-0"
-        style={{ backgroundImage: `url(${PoBack})` }}
+        className="rounded-b-[36px] lg:rounded-b-[50px] bg-primary text-white px-4 py-9 lg:py-16"
       >
-        <h2 className="text-white font-nura text-[28px] sm:text-[32px] lg:text-[35px] font-bold text-center mt-8 ">
-          {copy?.heading ?? "Start a Project"}
-        </h2>
-        <div className="w-full sm:w-[90%] lg:w-[70%] rounded-4xl h-auto lg:h-[303px] bg-secondary mt-10 mx-auto flex flex-row justify-between items-center overflow-hidden group p-6 lg:p-0 relative">
-          <div
-            className="mb-6 lg:my-[52px] mx-0 lg:mx-[60px] text-center lg:text-left"
-            style={{ zIndex: 1 }}
-          >
-            {!copy && <p className="text-white text-[24px] sm:text-[28px] lg:text-[35px] font-bold">
-              Tell us about your project
-            </p>}
-            <p className={copy ? "text-lg text-white mb-5 max-w-lg" : "text-sm text-white mt-4 mb-5"}>
-              {copy?.message ?? "Leave a message and talk directly with our founder."}
-            </p>
-            <Link
-              to={copy?.href ?? BOOKING_URL}
-              className="inline-block bg-white border text-primary px-6 py-4 rounded-xl text-sm font-poppins font-semibold hover:bg-white hover:text-black transition-all duration-300"
-            >
-              {copy?.action ?? "Free Consultation"}
-            </Link>
-            <p className="text-xs text-white/90 mt-4">No commitment · Fixed price · No extra charges</p>
-          </div>
-
-          <img
-            src={Group26}
-            alt="" aria-hidden="true" width="600" height="600"
-            className="absolute right-[-45%] xl:right-[-35%] 2xl:right-[-25%] max-lg:top-[-85%] max-sm:top-[-200px] opacity-70 lg:opacity-100 z-0 lg:w-auto group-hover:transition-transform duration-300 ease-in-out group-hover:scale-125"
-          />
+        <div className="relative isolate overflow-hidden rounded-3xl sm:rounded-4xl bg-secondary max-w-5xl mx-auto px-5 py-8 sm:p-12 lg:p-16">
+          <span aria-hidden="true" className="consultation-rings" />
+          <h2 id="consultation-heading" className="font-nura text-3xl sm:text-4xl lg:text-5xl max-w-2xl leading-tight">
+            {title}
+          </h2>
+          <p className="mt-4 mb-7 max-w-lg leading-relaxed sm:text-lg">{intro}</p>
+          <EmailRequest source="closing" />
+          <p className="mt-4 text-sm">{note}</p>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default PlaceOrderCard;
+}

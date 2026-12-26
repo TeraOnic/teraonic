@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://teraonic.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image>
       <image:loc>https://teraonic.com/teraonic-software-solutions-logo.png</image:loc>
       <image:title>TeraOnic Software Solutions logo</image:title>
@@ -14,34 +14,28 @@
   </url>
   <url>
     <loc>https://teraonic.com/services/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
-  <url>
-    <loc>https://teraonic.com/services/web-development/</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
+  <url><loc>https://teraonic.com/services/law-firm-website-redesign/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://teraonic.com/services/law-firm-seo/</loc><lastmod>2026-12-27</lastmod></url>
   <url>
     <loc>https://teraonic.com/services/legal-practice-management/</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://teraonic.com/services/consultation/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://teraonic.com/law-firm-website-design/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://teraonic.com/law-firm-website-cost/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://teraonic.com/about/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://teraonic.com/contact/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

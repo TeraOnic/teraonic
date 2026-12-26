@@ -1,198 +1,158 @@
+import { createElement } from "react";
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuCheck, LuMonitor, LuRefreshCw, LuLanguages, LuSearch } from "react-icons/lu";
-import { BILINGUAL_URL, REDESIGN_URL, SEO_URL } from "../siteConfig";
-import { servicesIndexFaqs } from "../servicesData";
-import servicesHeader from "../assets/tailored-solutions.webp";
 import {
-  TrustChips,
-  CtaButton,
-  SectionHeading,
-  FaqList,
-  ProcessJourney,
-} from "../components/services/ServicePageBits";
+  LuArrowDown, LuArrowRight, LuCheck, LuLanguages, LuMessageSquare,
+  LuClipboardCheck, LuFileCheck, LuListChecks,
+} from "react-icons/lu";
+import { BILINGUAL_URL, BOOKING_URL, SOFTWARE_URL } from "../siteConfig";
+import { serviceDirectory, servicesIndexFaqs } from "../servicesData";
+import servicesHeader from "../assets/law-firm-websites-and-software.webp";
+import { Breadcrumb, FaqList, TrustChips } from "../components/services/ServicePageBits";
+import PracticePreview from "../components/services/PracticePreview";
 
-const websiteServices = [
-  {
-    title: "Law firm website design",
-    icon: LuMonitor,
-    description: "Give prospective clients a clear introduction to your firm. We organize your website around the legal services you provide and the questions people ask before contacting you.",
-    label: "What’s included",
-    items: ["Custom homepage design", "Individual practice area pages", "Attorney profiles and credentials", "Mobile-friendly layouts", "Consultation request forms", "Search-friendly page structure"],
-    href: "/law-firm-website-design/",
-    action: "Explore Law Firm Website Design",
-  },
-  {
-    title: "Law firm website redesign",
-    icon: LuRefreshCw,
-    description: "Your website may need a few improvements or a complete rebuild. We start by reviewing what’s already there. If an existing page brings relevant visitors or has useful links pointing to it, we take that into account before making changes.",
-    label: "What we review",
-    items: ["Existing pages and content", "Mobile navigation and readability", "Broken links and outdated information", "Domain and hosting access", "Page addresses and redirects", "Contact forms and consultation requests"],
-    href: REDESIGN_URL,
-    action: "Request a Free Redesign Mockup",
-  },
-  {
-    title: "Law firm SEO",
-    icon: LuSearch,
-    description: "People may know they need a divorce lawyer in their city without knowing your firm’s name. We help them find the page that answers their questions.",
-    label: "What we work on",
-    items: ["Local keyword research for your practice areas", "Page titles and content that match those searches", "Google Business Profile details", "Technical issues that keep pages out of search results", "Search terms and clicks in Google Search Console"],
-    href: SEO_URL,
-    action: "Get a free SEO consultation",
-  },
-  {
-    title: "Bilingual law firm websites",
-    icon: LuLanguages,
-    description: "If your practice serves English and Spanish-speaking clients, visitors should be able to understand your services and contact your office in their preferred language.",
-    label: "Available features",
-    items: ["Dedicated English and Spanish pages", "Language switching between matching pages", "Bilingual contact forms", "Confirmation messages in both languages", "Search engine language configuration"],
-    note: "Your firm supplies or approves the translated content and decides who responds to inquiries in each language.",
-    href: BILINGUAL_URL,
-    action: "Request a Free Bilingual Homepage Mockup",
-  },
+const container = "mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12";
+const heading = "section-title";
+const textLink = "inline-flex min-h-11 items-center justify-center gap-2 text-secondary text-sm font-semibold hover:underline underline-offset-4";
+const process = [
+  [LuMessageSquare, "Tell us what you need", "Share your website or describe a task that takes too much time."],
+  [LuClipboardCheck, "Compare your options", "Use the mockup, review or software proposal to decide what’s worth doing."],
+  [LuFileCheck, "Approve the scope", "Decide what to include and agree on a fixed price in writing."],
+  [LuListChecks, "Review the work", "Check the changes and ask questions before we hand over the finished work."],
+];
+const features = [
+  ["Assign the callback", "Choose who follows up on the request."],
+  ["Open the case", "Reuse contact details once you accept the client."],
+  ["Track the next step", "Assign a due date or a payment reminder."],
 ];
 
-const practiceFeatures = [
-  ["Case tracking", "Keep each matter’s notes, upcoming deadlines and assigned tasks together. See what changed while you were away from your desk."],
-  ["Digital case files", "Open the latest draft, signed agreement or correspondence from the case it belongs to, on your phone or computer."],
-  ["Payment follow-ups", "Track installments and flag overdue balances. Record the last conversation, assign the next reminder and see who needs a follow-up today."],
-  ["Client intake", "Collect initial inquiries through your website. Route each request to the right person and carry the details into a new matter once your firm accepts it."],
-];
-
-const howItWorks = [
-  { step: "Message", text: "Tell us about your practice and what you’d like to improve." },
-  { step: "Review", text: "We assess your requirements and recommend a suitable approach." },
-  { step: "Development", text: "You approve the written scope and review the work as it progresses." },
-  { step: "Handover", text: "We test the agreed features and hand over your code and accounts." },
-];
-
-function ServiceCard({ service, number }) {
+function ServiceCard({ service }) {
   const Icon = service.icon;
   return (
-    <article className="bg-white rounded-3xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-secondary/30 transition-all p-6 xl:p-8 flex flex-col">
-      <div className="flex items-start justify-between">
-        <span className="bg-secondary/10 p-4 rounded-2xl">
-          <Icon size={32} className="text-secondary" aria-hidden="true" />
-        </span>
-        {number && <span className="text-sm text-gray-400 font-bold">0{number}</span>}
-      </div>
-      <h3 className="text-xl font-bold text-primary mt-5">{service.title}</h3>
-      <p className="text-gray-500 mt-2 leading-relaxed">{service.description}</p>
-      {service.label && <h4 className="font-semibold text-primary mt-5">{service.label}</h4>}
-      <ul className="mt-4 space-y-2 text-sm text-gray-600">
-        {service.items.map(item => (
-          <li key={item} className="flex items-start gap-2">
-            <LuCheck size={16} className="text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-            {item}
-          </li>
+    <article id={service.id} tabIndex={-1} aria-labelledby={service.id + "-name"}
+      className="flex flex-col rounded-3xl bg-white border border-gray-200 shadow-sm px-5 pt-5 pb-3 sm:p-6 xl:p-8">
+      <h3 id={service.id + "-name"} className="flex gap-3 items-center font-bold text-secondary text-sm sm:text-base">
+        <span className="grid place-items-center size-10 rounded-xl bg-secondary/10 shrink-0">{createElement(Icon, { size: 22, "aria-hidden": true })}</span>
+        {service.name}
+      </h3>
+      <p className="font-nura text-xl lg:text-2xl mt-4 text-balance">{service.title}</p>
+      <ul className="my-4 space-y-2 text-[15px] lg:text-base text-gray-600">
+        {service.benefits.map(item => (
+          <li key={item} className="flex gap-2"><LuCheck className="text-secondary shrink-0 mt-1" aria-hidden="true" />{item}</li>
         ))}
       </ul>
-      {service.note && <p className="text-sm leading-relaxed text-gray-500 mt-5">{service.note}</p>}
-      <Link to={service.href} className="mt-auto pt-6 text-balance inline-flex items-center gap-2 font-semibold text-secondary hover:underline underline-offset-4">
-        {service.action}
-        <LuArrowRight size={18} className="shrink-0" aria-hidden="true" />
-      </Link>
+      <div className="mt-auto flex flex-col xl:flex-row items-center justify-between xl:gap-3 border-t border-gray-100 pt-4">
+        <Link to={service.contact} className="action w-full xl:w-auto">{service.offer}</Link>
+        <Link to={service.url} className={textLink}>{service.details} <LuArrowRight aria-hidden="true" /></Link>
+      </div>
     </article>
   );
 }
 
 export default function Services() {
   return (
-    <main className="relative pb-20 md:pb-24 px-6 md:px-10 lg:px-12 overflow-hidden bg-primary/5">
-      <div className="max-w-[1280px] mx-auto">
-        {/* Header — full viewport height, white band so the illustration blends
-            with no visible box edge. One left alignment edge for all copy. */}
-        <header className="relative left-1/2 -translate-x-1/2 w-screen px-6 md:px-10 lg:px-12 bg-white mb-20">
-          <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center content-center min-h-[calc(100svh-5rem)] pt-28 pb-16 lg:pt-32">
-            <div className="max-w-[560px] text-left">
-              <p className="text-secondary text-xs font-bold tracking-[0.25em] uppercase">Our services</p>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-balance text-primary mt-4">
-                Website design, SEO and software for law firms.
-              </h1>
-              <p className="text-lg text-gray-500 leading-relaxed mt-6 max-w-[46ch]">
-                Launch or redesign your website, reach local clients through search or organize case files and payment follow-ups in one place.
-              </p>
-              <p className="text-lg text-gray-500 leading-relaxed mt-4 max-w-[46ch]">
-                Choose the features that fit your practice.
-              </p>
-              <div className="mt-8">
-                <TrustChips
-                  align="left"
-                  chips={["Direct founder access", "Written scope", "Full ownership"]}
-                />
-              </div>
-              <div className="mt-8">
-                <CtaButton align="left" />
-              </div>
-            </div>
-            <div>
-              <img
-                src={servicesHeader}
-                alt="Two people reviewing a website and dashboard on desktop and phone"
-                width="1320"
-                height="880"
-                className="w-full h-auto block"
-              />
-            </div>
-          </div>
-        </header>
-
-        <section>
-          <SectionHeading variant="index" eyebrow="Website design & SEO">
-            Help local clients find your firm.
-          </SectionHeading>
-          <div className="grid md:grid-cols-2 gap-6">
-            {websiteServices.map((service, index) => (
-              <ServiceCard key={service.title} service={service} number={index + 1} />
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link to="/services/web-development/" className="font-semibold text-secondary hover:underline">Explore website development</Link>
-          </div>
-        </section>
-
-        <section className="mt-24">
-          <SectionHeading variant="index" eyebrow="Custom legal practice management software" sub="Tell us how a case moves through your office. We’ll tailor the screens, reminders and access for each role so your team can keep up from a phone or computer.">
-            Your cases, files and payments in one place.
-          </SectionHeading>
-          <div className="grid sm:grid-cols-2 gap-6">
-            {practiceFeatures.map(([title, text]) => (
-              <article key={title} className="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm">
-                <h3 className="text-xl font-bold text-primary">{title}</h3>
-                <p className="text-gray-500 mt-2 leading-relaxed">{text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link to="/services/legal-practice-management/" className="inline-flex items-center gap-2 font-semibold text-secondary hover:underline">
-              Explore Practice Management <LuArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-
-        <section className="mt-24 max-w-3xl mx-auto text-center">
-          <SectionHeading variant="index" eyebrow="Free consultation" sub="Send us your website or describe a task that takes too much time, such as tracking overdue payments. We’ll recommend a practical starting point. Please leave out client names and case details.">
-            What would make your workday easier?
-          </SectionHeading>
-          <Link to="/contact/" className="inline-flex items-center gap-2 bg-secondary text-white font-semibold px-6 py-4 rounded-xl hover:opacity-90">
-            Request a Free Consultation <LuArrowRight aria-hidden="true" />
-          </Link>
-          <p className="mt-3 text-sm text-gray-500">
-            Start by message. No booking required.{" "}
-            <Link to="/services/consultation/" className="font-semibold text-secondary hover:underline">How it works</Link>
+    <main className="text-primary">
+      <header className={container + " pt-[5.25rem] lg:pt-32 pb-5 lg:pb-12 grid min-[800px]:grid-cols-[1.1fr_1fr] gap-5 lg:gap-12 items-center"}>
+        <div>
+          <div className="[&>nav]:mb-4"><Breadcrumb align="left" trail={[{ name: "Home", path: "/" }, { name: "Services" }]} /></div>
+          <h1 className="page-title">
+            Website design, SEO and software for law firms
+          </h1>
+          <p className="my-4 lg:my-5 text-gray-600 leading-relaxed lg:text-lg text-pretty">
+            If your site gets visits but few calls, start with a website review. If people struggle to find you on Google, request a local SEO check. For help managing cases, explore custom software.
           </p>
-        </section>
+          <TrustChips align="left" chips={["No commitment", "Fixed prices"]} />
+          <div className="mt-5 lg:mt-6 flex flex-wrap items-center gap-x-3 lg:gap-x-5">
+            <Link to={BOOKING_URL} className="action max-[360px]:px-3">Free consultation</Link>
+            <Link to="/services/#options" className={textLink}>View services <LuArrowDown aria-hidden="true" /></Link>
+          </div>
+          <p className="mt-3 text-sm text-gray-600">Planning a website? <Link to="/law-firm-website-cost/" className="text-secondary font-semibold underline underline-offset-4">Compare website costs</Link></p>
+        </div>
+        <img src={servicesHeader} alt="An attorney reviewing a case file beside a law firm website and a phone calendar."
+          width="1320" height="880" fetchPriority="high" className="mx-auto w-full max-w-[18rem] min-[800px]:max-w-none" />
+      </header>
 
-        <section className="mt-24">
-          <SectionHeading variant="index" eyebrow="How we work">You approve each step.</SectionHeading>
-          <ProcessJourney process={howItWorks} />
-        </section>
-
-        {/* FAQ */}
-        <section className="mt-24">
-          <SectionHeading variant="index" eyebrow="FAQ">Frequently asked questions</SectionHeading>
-          <FaqList faqs={servicesIndexFaqs} />
+      <div className="bg-[#f4f7fb] py-7 lg:py-14">
+        <section className={container} id="options" tabIndex={-1}>
+          <h2 className={heading + " text-center max-sm:text-[1.375rem]"}>Which service do you need?</h2>
+          <nav aria-label="Jump to a service" className="grid grid-cols-2 gap-2 mt-5 min-[800px]:hidden">
+            {serviceDirectory.map(({ id, short, icon: Icon }) => (
+              <Link key={id} to={"/services/#" + id} className="flex min-w-0 items-center justify-center gap-1.5 px-1 text-center [&>svg]:shrink-0 rounded-xl border border-blue-100 bg-white min-h-11 text-[13px] text-secondary font-semibold hover:border-secondary">
+                {createElement(Icon, { "aria-hidden": true })}{short}
+              </Link>
+            ))}
+          </nav>
+          <div className="grid min-[800px]:grid-cols-2 gap-4 lg:gap-6 mt-5 lg:mt-8">
+            {serviceDirectory.map(service => <ServiceCard key={service.id} service={service} />)}
+          </div>
+          <aside className="mt-5 flex flex-col min-[800px]:flex-row gap-3 lg:gap-5 min-[800px]:items-center rounded-2xl bg-white border border-blue-100 p-5 lg:p-7">
+            <LuLanguages size={30} className="text-secondary shrink-0" aria-hidden="true" />
+            <div className="grow">
+              <h3 className="font-nura text-xl">Bilingual law firm websites</h3>
+              <p className="text-gray-600 text-sm mt-2 leading-relaxed">Visitors can switch between English and Spanish pages and contact forms. Your firm supplies or approves the translations.</p>
+            </div>
+            <Link className={textLink + " shrink-0"} to={BILINGUAL_URL}>Free bilingual mockup <LuArrowRight aria-hidden="true" /></Link>
+          </aside>
         </section>
       </div>
+
+      <section className="bg-[#e9f4ff] py-9 lg:py-16">
+        <div className={container + " grid min-[800px]:grid-cols-[0.9fr_1.1fr] items-center gap-6 lg:gap-14"}>
+          <div className="max-w-xs mx-auto min-[800px]:max-w-none"><PracticePreview /></div>
+          <div>
+            <p className="text-secondary font-bold text-xs uppercase tracking-[0.15em] mb-3">Case management</p>
+            <h2 className={heading}>From the first inquiry to an open case</h2>
+            <p className="my-4 text-gray-600">A consultation form can give your staff a head start on a new matter.</p>
+            <dl className="space-y-3">
+              {features.map(([title, detail]) => (
+                <div key={title} className="text-[15px] lg:text-base leading-relaxed">
+                  <dt className="inline font-bold">{title}.</dt>{" "}
+                  <dd className="inline text-gray-600">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link className="action mt-6" to={SOFTWARE_URL}>Discuss my software needs <LuArrowRight aria-hidden="true" /></Link>
+            <p className="text-sm text-gray-600 mt-3">Please leave out client names and confidential case details.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className={container + " py-7 lg:py-14"}>
+        <aside className="flex flex-col min-[800px]:flex-row gap-5 justify-between items-start min-[800px]:items-center rounded-3xl border border-blue-100 p-6 lg:p-8">
+          <div>
+            <h2 className="font-nura text-2xl">Choosing between two services?</h2>
+            <p className="text-gray-600 mt-2">Send us your website or describe a problem at the office. We’ll suggest a place to start.</p>
+          </div>
+          <div className="shrink-0 text-center">
+            <Link className="action" to={BOOKING_URL}>Free consultation <LuArrowRight aria-hidden="true" /></Link>
+            <p className="text-sm text-gray-600 mt-2">No booking or commitment required.</p>
+          </div>
+        </aside>
+        <section className="mt-12 lg:mt-16">
+          <h2 className={heading + " text-center"}>From your first inquiry to handover</h2>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 mt-7 lg:mt-10 gap-6">
+            {process.map(([Icon, title, text], index) => (
+              <li key={title} className="flex gap-4 lg:block lg:text-center">
+                <span className="relative grid place-items-center size-11 lg:size-14 lg:mx-auto shrink-0 rounded-full border-2 border-secondary text-secondary">
+                  {createElement(Icon, { size: 22, "aria-hidden": true })}
+                  <span className="absolute -top-2 -right-1 bg-secondary rounded-full text-xs font-bold text-white size-5 grid place-items-center">{index + 1}</span>
+                </span>
+                <div>
+                  <h3 className="font-nura text-lg lg:mt-4">{title}</h3>
+                  <p className="text-gray-600 mt-1 text-sm leading-relaxed">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="text-center mt-7">
+            <Link to={BOOKING_URL} className="action">Free consultation <LuArrowRight aria-hidden="true" /></Link>
+            <p className="mt-3 text-sm text-gray-600">No extra charges for the agreed work.</p>
+          </div>
+        </section>
+      </div>
+      <section className="bg-[#f4f7fb] px-5 py-10 lg:py-16">
+        <h2 className={heading + " mb-7 text-center"}>Frequently asked questions</h2>
+        <FaqList faqs={servicesIndexFaqs} />
+      </section>
     </main>
   );
 }

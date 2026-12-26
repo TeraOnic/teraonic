@@ -7,3 +7,5 @@ If the skill is unavailable, still apply the editorial check. Write concise US E
 Keep draft reviews separate from implementation. Leave changes local unless the user explicitly asks to commit, push or deploy.
 
 Never promise a reply time, delivery deadline or after-hours availability. Offer a free consultation and a free homepage mockup with no commitment. For agreed work, use fixed prices with no extra charges.
+
+For keyword research, use the US database in the supplied Semrush dashboard and run Update metrics before selecting targets. Check the updated status for each result. Target only high-volume, relevant terms with KD strictly below 30. Exclude missing or pending scores. Report the volume threshold used and keep descriptive wording where no qualifying term fits. Apply approved SEO changes to the local app and verify the build.

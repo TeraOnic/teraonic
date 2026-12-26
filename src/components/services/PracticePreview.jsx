@@ -1,17 +1,14 @@
-import { LuFolderOpen } from "react-icons/lu";
-import mobileFiles from "../../assets/app-development-header.webp";
+import { LuBellRing } from "react-icons/lu";
 import { Illustration } from "../why-us/BenefitSection";
+import files from "../../assets/case-payment.svg";
 
 export default function PracticePreview() {
   return (
-    <Illustration
-      src={mobileFiles}
-      height={931}
-      alt="Digital case folder alongside a phone illustrating mobile access to law firm files"
-      position="left-[8%] top-[15%] w-[15%] bg-white text-secondary rounded-2xl p-[2.5%] shadow-lg"
-      animation={{ y: ["-35%", "0%", "-12%", "0%"], rotate: [-12, 4, -3, 0] }}
-    >
-      <LuFolderOpen className="size-full" />
+    <Illustration src={files} width={560} height={360}
+      alt="A digital case folder and a Friday payment reminder beside a phone"
+      position="top-[17%] left-[72%] w-[13%] bg-secondary text-white p-[3%] rounded-full shadow-lg"
+      animation="bell-motion">
+      <LuBellRing className="size-full" />
     </Illustration>
   );
 }
