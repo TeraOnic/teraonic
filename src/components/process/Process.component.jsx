@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { MOCKUP_URL } from "../../siteConfig";
 import {
+  LuArrowRight,
   LuMessageSquare,
   LuPenTool,
   LuCode,
   LuSend,
-  LuCheck,
 } from "react-icons/lu";
 import { fadeIn, staggerContainer } from "../../utils/motion";
 
-const ProcessStep = ({ number, icon: Icon, title, description, approval, isLast }) => {
+const ProcessStep = ({ number, icon, title, description, isLast }) => {
+  const Icon = icon;
   return (
     <div className="relative flex flex-col items-center flex-1 px-2">
       <motion.div
@@ -25,13 +28,9 @@ const ProcessStep = ({ number, icon: Icon, title, description, approval, isLast 
         <div className="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-200 -z-0"></div>
       )}
 
-      <h3 className="text-xl font-bold font-nura text-primary mb-3">{title}</h3>
+      <h3 className="text-center text-xl font-bold font-nura text-primary mb-3">{title}</h3>
       <p className="text-gray-500 text-center text-sm leading-relaxed max-w-[280px] mb-3">
         {description}
-      </p>
-      <p className="flex items-center gap-1.5 rounded-full bg-primary/5 px-3 py-1 text-center text-xs font-medium text-primary">
-        <LuCheck size={14} className="text-secondary shrink-0" aria-hidden="true" />
-        <span>You approve {approval}</span>
       </p>
     </div>
   );
@@ -41,27 +40,23 @@ export default function Process() {
   const steps = [
     {
       icon: LuMessageSquare,
-      title: "Discovery",
-      description: "We agree the goals, scope, price and timeline before starting.",
-      approval: "scope and price",
+      title: "Tell us about your practice",
+      description: "Share your practice areas, the locations you serve and your existing website, if you have one.",
     },
     {
       icon: LuPenTool,
-      title: "Design",
-      description: "Homepage and key screens, designed around your business.",
-      approval: "the design",
+      title: "Review your free mockup",
+      description: "See a homepage concept designed around your firm. Tell us what feels right and what you’d like to change.",
     },
     {
       icon: LuCode,
-      title: "Development",
-      description: "We build and test the approved design.",
-      approval: "the working version",
+      title: "Approve and build",
+      description: "We agree on the scope in writing, build your website and share previews for your feedback.",
     },
     {
       icon: LuSend,
-      title: "Launch",
-      description: "Go live, with code and accounts handed over.",
-      approval: "the final version",
+      title: "Launch and handover",
+      description: "We test your pages and contact forms before launch, then hand over your website code and accounts.",
     },
   ];
 
@@ -71,16 +66,14 @@ export default function Process() {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
-      className="max-w-[1690px] mx-auto px-4 md:px-8 mb-32"
+      className="max-w-[1280px] mx-auto px-4 md:px-8 mb-32"
     >
       <motion.div variants={fadeIn("up")} className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-nura text-primary mb-4">How We Work</h2>
-        <p className="text-gray-500 max-w-2xl mx-auto">
-          Four steps. Your approval at each one.
-        </p>
+        <p className="text-secondary text-xs font-bold tracking-[0.25em] uppercase mb-3">How we work</p>
+        <h2 className="text-4xl md:text-5xl font-nura text-primary text-balance max-w-3xl mx-auto">From your first message to your new website.</h2>
       </motion.div>
 
-      <div className="flex flex-col md:flex-row gap-12 justify-between">
+      <div className="flex flex-col md:flex-row gap-12 md:gap-0 justify-between">
         {steps.map((step, index) => (
           <motion.div key={step.title} variants={fadeIn("up", index * 0.2)} className="w-full">
             <ProcessStep
@@ -88,11 +81,19 @@ export default function Process() {
               icon={step.icon}
               title={step.title}
               description={step.description}
-              approval={step.approval}
               isLast={index === steps.length - 1}
             />
           </motion.div>
         ))}
+      </div>
+      <div className="mt-7 text-center">
+        <Link
+          to={MOCKUP_URL}
+          className="inline-flex items-center gap-2 bg-secondary text-white text-sm sm:text-base font-semibold px-3 sm:px-5 py-4 rounded-xl hover:bg-primary transition-colors"
+        >
+          Request My Free Homepage Mockup
+          <LuArrowRight aria-hidden="true" />
+        </Link>
       </div>
     </motion.section>
   );

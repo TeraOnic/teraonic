@@ -48,6 +48,6 @@ export const lawFirmCostFaqs = [
   {
     question: "What will TeraOnic charge for our firm's website?",
     answer:
-      "We do not publish a one-price-fits-all figure, because a five-page site and a bilingual site with intake are different jobs. Send a message and we will reply within one business day. You see a free homepage mockup first, then a written scope and a fixed quote before you commit.",
+      "We do not publish a one-price-fits-all figure, because a five-page site and a bilingual site with intake are different jobs. You see a free homepage mockup first, then a written scope and a fixed quote before you commit.",
   },
 ];

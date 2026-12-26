@@ -5,14 +5,14 @@ export const SITE_URL = "https://teraonic.com";
 
 const STATIC_META = {
   "/": {
-    title: "TeraOnic | Custom Software, Web & Mobile App Development",
+    title: "Law Firm Websites for Solo Attorneys & Small Firms | TeraOnic",
     description:
-      "Custom websites, mobile apps and software for businesses in the US and beyond. Free homepage mockup, fixed quote first, reply in one business day.",
+      "Website design, redesign and local SEO for solo attorneys and small law firms. Get a free consultation and homepage mockup with no commitment.",
   },
   "/services": {
-    title: "Web, App & AI Development Services | TeraOnic",
+    title: "Law Firm Websites, SEO & Practice Software | TeraOnic",
     description:
-      "Websites, mobile apps, AI tools and honest software advice from a small studio. Free consultation by message, fixed quote, reply in one business day.",
+      "Explore law firm website design, redesign, local SEO and custom practice management software for case files, deadlines and payment follow-ups.",
   },
   "/about": {
     title: "About Us | TeraOnic Software Solutions",
@@ -22,7 +22,7 @@ const STATIC_META = {
   "/contact": {
     title: "Contact Us | TeraOnic Software Solutions",
     description:
-      "Leave a message about your website, app or software project. Free consultation, a fixed quote in writing, and a reply within one business day.",
+      "Leave a message about your website or practice management software. Free consultation. No commitment. Fixed prices with no extra charges.",
   },
   "/law-firm-website-design": {
     title: "Law Firm Website Design for Solo & Small Firms | TeraOnic",

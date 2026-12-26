@@ -1,10 +1,28 @@
-import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "../../utils/motion";
 import { LuMail, LuMessageCircle, LuLinkedin } from "react-icons/lu";
 
 
+const mockupTypes = new Map([
+  ["homepage", "Free homepage mockup"],
+  ["redesign", "Free redesign mockup"],
+  ["bilingual", "Free bilingual homepage mockup"],
+]);
+
+const projectTypes = new Map([["seo", "SEO"], ["software", "Custom software"]]);
+
 const ContactUs = () => {
+  const { search } = useLocation();
+  const [params, setParams] = useState(() => new URLSearchParams());
+  const mockup = params.get("mockup");
+  const request = mockupTypes.get(mockup);
+  const project = mockup === "redesign" ? "Website redesign" : request ? "Website" : projectTypes.get(params.get("project")) || "";
+  // The prerendered contact page has no query string. Personalize after hydration.
+  useEffect(() => {
+    setParams(new URLSearchParams(search));
+  }, [search]);
   const [status, setStatus] = useState("");
   const [statusType, setStatusType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,7 +38,7 @@ const ContactUs = () => {
     const formData = new FormData(form);
     formData.set("form-name", "contact");
 
-    const subject = encodeURIComponent("Project enquiry via teraonic.com");
+    const subject = encodeURIComponent(request || "Project enquiry via teraonic.com");
     const body = encodeURIComponent(`Name: ${formData.get("First Name") || ""} ${formData.get("Last Name") || ""}\nEmail: ${formData.get("Email") || ""}\nProject type: ${formData.get("projectType") || "-"}\nBudget: ${formData.get("budget") || "-"}\n\n${formData.get("Message") || ""}`);
     const mailto = `mailto:info@teraonic.com?subject=${subject}&body=${body}`;
 
@@ -38,7 +56,7 @@ const ContactUs = () => {
       let response;
       try {
         response = await postForm();
-      } catch (networkError) {
+      } catch {
         // One retry: a dropped QUIC/HTTP3 connection can kill the first
         // POST before it reaches Netlify (seen live as Failed to fetch).
         await new Promise((resolve) => setTimeout(resolve, 800));
@@ -55,7 +73,7 @@ const ContactUs = () => {
         throw new Error("Form endpoint returned a 404 page.");
       }
 
-      setStatus("Thanks. Your message has been submitted. We reply within one business day. If you do not hear back, email info@teraonic.com.");
+      setStatus("Thanks. We’ve received your message.");
       setStatusType("success");
       form.reset();
     } catch (error) {
@@ -83,13 +101,13 @@ const ContactUs = () => {
           className="glass-panel rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl"
         >
           {/* Left Col: Contact Info (Dark Theme) */}
-          <div className="w-full md:w-2/5 bg-primary p-12 text-white relative flex flex-col justify-between overflow-hidden">
+          <div className="w-full md:w-2/5 bg-primary p-6 sm:p-12 text-white relative flex flex-col justify-between overflow-hidden">
             {/* Decorative Circles */}
             <div className="absolute top-10 right-10 w-20 h-20 bg-white/5 rounded-full blur-xl"></div>
             <div className="absolute bottom-10 left-10 w-32 h-32 bg-secondary/20 rounded-full blur-2xl"></div>
 
             <div className="relative z-10">
-              <h1 className="text-2xl md:text-3xl font-nura mb-4 uppercase tracking-wide leading-tight">Let's Discuss Your <br /> Project</h1>
+              <h1 className="text-2xl md:text-3xl font-nura mb-4 uppercase tracking-wide leading-tight">{request || <>Let's Discuss Your <br /> Project</>}</h1>
               <p className="text-gray-400 mb-8 text-xs md:text-sm leading-relaxed max-w-sm">
                 Tell us what you want to build. We will reply with the next steps.
               </p>
@@ -138,8 +156,10 @@ const ContactUs = () => {
           {/* Right Col: Form */}
           <div className="w-full md:w-3/5 p-8 md:p-12 bg-white/50 backdrop-blur-sm">
             <p className="mb-6 text-sm text-gray-600 leading-relaxed">
-              <span className="font-bold text-gray-800">We reply within one business day.</span>{" "}
-              Tell us about your project and we will reply with next steps and schedule a free consultation after our reply. There is no obligation.
+              <span className="font-bold text-gray-800">Free consultation. No commitment.</span>{" "}
+              {request
+                ? "Tell us what your firm handles and where you practice. Include your website if you have one. Please leave out client names and case details."
+                : "Tell us about your website, SEO or practice management needs. Please leave out client names, case details and payment records. No booking required."}
             </p>
             <form
               name="contact"
@@ -150,7 +170,7 @@ const ContactUs = () => {
               className="flex flex-col gap-6"
             >
               <input type="hidden" name="form-name" value="contact" />
-              <input type="hidden" name="Type" value="Contact Us" />
+              <input type="hidden" name="Type" value={request || "Contact Us"} />
               <p className="hidden">
                 <label>
                   Do not fill this out if you are human:{" "}
@@ -194,17 +214,17 @@ const ContactUs = () => {
                 <div className="flex flex-col gap-2">
                   <label htmlFor="projectType" className="text-sm font-bold text-gray-700 ml-1">Project Type <span className="font-normal text-gray-500">(optional)</span></label>
                   <select
+                    key={project}
                     id="projectType"
                     className="appearance-none bg-white bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%236b7280%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[position:right_1rem_center] bg-no-repeat border border-gray-200 rounded-xl pl-4 pr-11 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                     name="projectType"
-                    defaultValue=""
+                    defaultValue={project}
                   >
                     <option value="">Select one (optional)</option>
                     <option value="Website">Website</option>
-                    <option value="Mobile app">Mobile app</option>
-                    <option value="Custom software">Custom software</option>
-                    <option value="UI/UX design">UI/UX design</option>
-                    <option value="AI solution">AI solution</option>
+                    <option value="Website redesign">Website redesign</option>
+                    <option value="SEO">Law firm SEO</option>
+                    <option value="Custom software">Custom practice management software</option>
                     <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
@@ -241,7 +261,7 @@ const ContactUs = () => {
                 disabled={isSubmitting}
                 className="bg-secondary text-white py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-primary hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 mt-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
-                {isSubmitting ? "Sending…" : "Send Message"}
+                {isSubmitting ? "Sending…" : request ? "Request Free Mockup" : "Send Message"}
               </button>
             </form>
 

@@ -112,7 +112,7 @@ function IncludedGrid({ items }) {
 }
 
 const lawFirmProcess = [
-  { step: "Message", text: "Practice areas and towns you serve. Reply in one business day." },
+  { step: "Message", text: "Tell us your practice areas and the towns you serve." },
   { step: "Free mockup", text: "A homepage concept, free. You judge it before committing." },
   { step: "Build", text: "Written scope, fixed quote, preview links as pages come together." },
   { step: "Launch", text: "Domain, hosting and code handed over in your name." },
@@ -125,7 +125,7 @@ export function LawFirmWebsiteDesign() {
       eyebrow="For solo and small firms"
       heading="Law firm website design that brings in enquiries."
       sub="No website, a dead domain, or a site that looks its age? We build a clear site for your practice, and you see a free homepage mockup before you commit."
-      chips={["Free homepage mockup", "Fixed quote first", "Reply in 1 business day"]}
+      chips={["Free homepage mockup", "Fixed quote first", "Free consultation"]}
       image={{
         src: webHeader,
         width: 1320,
@@ -405,9 +405,9 @@ export function LawFirmWebsiteCost() {
           How we price a firm website
         </SectionHeading>
         <p className="text-gray-500 leading-relaxed">
-          Send a message with your practice areas and the towns you serve. We reply within one
-          business day, design a homepage mockup free of charge, and only then agree a written
-          scope and a fixed quote. The domain, hosting and code end up in your name.
+          Tell us your practice areas and the towns you serve. We’ll design a free homepage mockup.
+          If you decide to continue, we’ll confirm the work and fixed price in writing.
+          The domain, hosting and code end up in your name.
         </p>
         <div className="mt-8">
           <CtaButton />

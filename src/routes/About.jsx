@@ -3,7 +3,7 @@ import {
   LuClipboardCheck,
   LuEye,
   LuKeyRound,
-  LuClock,
+  LuMessagesSquare,
   LuStar,
   LuCheck,
 } from "react-icons/lu";
@@ -50,9 +50,9 @@ const proof = [
     text: "Agreed in writing before anything is built.",
   },
   {
-    icon: LuClock,
-    title: "Reply within one business day",
-    text: "Send a message and we will reply with next steps.",
+    icon: LuMessagesSquare,
+    title: "Free consultation",
+    text: "Talk through your project with no commitment.",
   },
   {
     icon: LuKeyRound,
@@ -62,7 +62,7 @@ const proof = [
 ];
 
 const process = [
-  { step: "Message", text: "Tell us the goal. Reply within one business day." },
+  { step: "Message", text: "Tell us what you need." },
   { step: "Scope & quote", text: "Written scope and a fixed quote to approve." },
   { step: "Build", text: "Preview links as it comes together." },
   { step: "Launch", text: "Go live, with support after launch." },
@@ -83,14 +83,13 @@ export default function About() {
               A small studio that works on your project directly.
             </h1>
             <p className="text-lg text-gray-500 leading-relaxed mt-5 max-w-xl">
-              We design and build websites, apps and software for businesses
-              in different countries. You talk directly to the founder doing
+              We design and redesign law firm websites and build custom software to manage cases, files and payment follow-ups. You talk directly to the founder doing
               the work.
             </p>
             <div className="mt-7">
               <TrustChips
                 align="left"
-                chips={["Websites", "Mobile apps", "AI services", "Consultation"]}
+                chips={["Websites", "Redesigns", "Practice management"]}
               />
             </div>
             <div className="mt-8">
@@ -181,7 +180,7 @@ export default function About() {
         <div className="relative max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <img
             src={builtWithYou}
-            alt="Illustration of the founder building a client's website and app at his desk while talking with the client on a video call"
+            alt="Illustration of the founder building a client's website and software at his desk while talking with the client on a video call"
             width="1200"
             height="775" 
             loading="lazy"

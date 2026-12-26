@@ -32,7 +32,7 @@ export default function NavigationBar() {
       className={`w-full fixed top-0 left-0 z-50 flex justify-center transition-all duration-300 ${scrolled ? "glass-panel border-b border-gray-100" : "bg-white/50 backdrop-blur-sm border-transparent"
         }`}
     >
-      <div className="font-poppins flex justify-between items-center gap-4 py-3 md:py-4 px-6 md:px-10 lg:px-8 xl:px-12 w-full max-w-[1280px]">
+      <div className="font-poppins flex justify-between items-center gap-1 min-[380px]:gap-4 py-3 md:py-4 px-3 min-[380px]:px-6 md:px-10 lg:px-8 xl:px-12 w-full max-w-[1280px]">
         {/* Logo */}
         <motion.img
           whileHover={{ scale: 1.05 }}
@@ -40,7 +40,7 @@ export default function NavigationBar() {
           alt="TeraOnic Software Solutions logo"
           width="838"
           height="296"
-          className="w-28 sm:w-32 md:w-36 xl:w-40 h-auto shrink-0 cursor-pointer"
+          className="w-24 min-[380px]:w-28 sm:w-32 md:w-36 xl:w-40 h-auto shrink-0 cursor-pointer"
           onClick={() => navigate("/")}
         />
 
@@ -90,7 +90,7 @@ export default function NavigationBar() {
 
           <Link
             to={BOOKING_URL}
-            className="lg:hidden whitespace-nowrap bg-secondary text-white text-xs font-semibold px-3.5 py-2 rounded-xl"
+            className="lg:hidden whitespace-nowrap bg-secondary text-white text-xs font-semibold px-2 min-[380px]:px-3.5 py-2 rounded-xl"
           >
             Free Consultation
           </Link>

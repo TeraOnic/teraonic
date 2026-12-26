@@ -1,13 +1,11 @@
 import {
   LuMonitor,
-  LuSmartphone,
-  LuBot,
+  LuBriefcase,
+  LuFolderOpen,
   LuMessageSquare,
   LuLayoutDashboard,
   LuSearch,
   LuShieldCheck,
-  LuDatabase,
-  LuWorkflow,
   LuMessagesSquare,
   LuClipboardList,
   LuCompass,
@@ -15,9 +13,7 @@ import {
   LuCode,
 } from "react-icons/lu";
 
-// Single source of truth for services: home cards, /services index,
-// /services/:slug detail pages, SEO meta and JSON-LD all read from here.
-// Exactly the four services already offered on the homepage.
+// Only these service detail pages generate routes and metadata.
 export const services = [
   {
     slug: "web-development",
@@ -31,10 +27,10 @@ export const services = [
       "Designed and built around one job: making it easy to understand what you do and contact you.",
     seoTitle: "Web Development & Design Services | TeraOnic",
     seoDescription:
-      "Custom business websites and web apps, designed around enquiries and built to load fast. Free homepage mockup and fixed quote before you commit.",
+      "Websites for law firms, built around practice areas and consultation requests. Free homepage mockup and fixed quote before you commit.",
     serviceType: "Web development and design",
     chips: ["Responsive", "SEO-ready", "Fast loading", "You own it"],
-    whoFor: ["A new business website", "A redesign of a site that gets few enquiries", "A web app, portal or dashboard"],
+    whoFor: ["A new law firm website", "A redesign of a site that gets few enquiries", "A custom client intake form"],
     problems: [
       { problem: "Visitors leave without contacting you", response: "Clear offer, proof and one obvious next step." },
       { problem: "Your site looks dated on mobile", response: "Mobile-first design, tested at real sizes." },
@@ -48,7 +44,7 @@ export const services = [
     ],
     examples: ["Business websites", "Landing pages", "Client portals", "Dashboards", "Enquiry systems", "Redesigns"],
     process: [
-      { step: "Message", text: "Tell us the goal. Reply within one business day." },
+      { step: "Message", text: "Tell us what you want your website to do." },
       { step: "Design", text: "You approve the homepage direction first." },
       { step: "Build", text: "Regular preview links as pages come together." },
       { step: "Launch", text: "Go live, with everything handed over." },
@@ -71,123 +67,65 @@ export const services = [
     ],
   },
   {
-    slug: "app-development",
+    slug: "legal-practice-management",
     number: "02",
-    title: "App Development",
-    shortTitle: "App Development",
-    icon: LuSmartphone,
-    description: "Cross-platform apps built around your core workflow.",
-    hero: "One app for iOS and Android, built around your workflow.",
-    heroSub:
-      "From first version to store launch. We keep the scope tight, so you ship the core features before the extras.",
-    seoTitle: "Mobile App Development Services | TeraOnic",
-    seoDescription:
-      "iOS and Android apps from one codebase, scoped to the core workflow first. Free consultation, written scope and a fixed quote before building starts.",
-    serviceType: "Mobile app development",
-    chips: ["iOS + Android", "One codebase", "Store-ready", "You own it"],
-    whoFor: ["A first app or MVP", "A companion app for your business", "A rebuild of a slow, dated app"],
-    problems: [
-      { problem: "An idea, but no clear scope", response: "We cut it to the smallest useful first version." },
-      { problem: "Two platforms, double the cost", response: "One cross-platform build for iOS and Android." },
-      { problem: "App built, but no backend", response: "Accounts, data and APIs are planned before building starts." },
-    ],
+    title: "Legal Practice Management",
+    icon: LuBriefcase,
+    description: "Custom software for case files, deadlines and payment follow-ups.",
+    hero: "Your practice, wherever you are.",
+    heroSub: "We build legal practice management software around your firm. Check a case from court, find the latest document or see which payments need a follow-up, all from your phone’s browser.",
+    seoTitle: "Custom Legal Practice Management Software | TeraOnic",
+    seoDescription: "Manage cases, digital files and overdue payments on your phone or computer with custom legal practice management software tailored to your firm.",
+    serviceType: "Custom legal practice management software",
+    chips: ["Built for your firm", "Phone and desktop", "Your workflow"],
+    whoFor: ["Keep up with cases between hearings", "Find files by client or matter", "See overdue payments at a glance"],
     included: [
-      { icon: LuSmartphone, label: "App design", text: "Screens you approve before building." },
-      { icon: LuCode, label: "App build", text: "One codebase, both platforms." },
-      { icon: LuDatabase, label: "Backend & APIs", text: "Accounts, data and integrations." },
-      { icon: LuShieldCheck, label: "Store launch", text: "Submission support, accounts in your name." },
+      { icon: LuClipboardList, label: "Case history", text: "Bring notes, dates and assignments together. Open a matter to see what happened last and what needs attention." },
+      { icon: LuFolderOpen, label: "Digital files", text: "Organize drafts and signed copies by case. Decide which team members should have access to each file." },
+      { icon: LuWallet, label: "Payment tracking", text: "Record payment plans, partial payments and due dates. See what’s outstanding without going through old messages." },
+      { icon: LuMessagesSquare, label: "Follow-up reminders", text: "Give each overdue payment an owner. Log calls, note promises to pay and set a date to check back." },
     ],
-    examples: ["Booking apps", "Ordering apps", "Membership apps", "Field-team tools", "Customer portals", "MVPs"],
     process: [
-      { step: "Message", text: "Tell us the idea. Reply within one business day." },
-      { step: "Scope", text: "Core features agreed in writing." },
-      { step: "Build", text: "Test builds you can tap through." },
-      { step: "Launch", text: "Store submission and handover." },
+      { step: "Your routine", text: "Walk us through a typical matter using fictional examples." },
+      { step: "Your screens", text: "Choose the fields, reminders and permissions your team needs." },
+      { step: "Build and test", text: "Try the workflow on your phone and computer using sample data." },
+      { step: "Handover", text: "Review the finished system with us and receive your code and accounts." },
     ],
-    costDrivers: ["Features", "Integrations", "Design", "Backend complexity"],
-    relatedCategories: ["Mobile App"],
     faqs: [
       {
-        question: "Can one build cover iOS and Android?",
-        answer: "Yes. One cross-platform codebase serves both stores.",
+        question: "Can we start with payment follow-ups alone?",
+        answer: "Yes. We can start with a list of balances and due dates, plus a record of the last reminder and who should follow up next. Add case management when you need it.",
       },
       {
-        question: "Do I need a backend?",
-        answer: "Only if the app needs accounts or shared data. We'll tell you honestly either way.",
+        question: "Can the system match how we already organize files?",
+        answer: "Yes. We’ll plan the case numbers, folders and search fields around your existing process. We can review any migration needs separately.",
       },
       {
-        question: "Who owns the app and store accounts?",
-        answer: "You do. The code and store accounts stay in your name.",
-      },
-    ],
-  },
-  {
-    slug: "ai-services",
-    number: "03",
-    title: "AI Services",
-    shortTitle: "AI Services",
-    icon: LuBot,
-    description: "Practical AI to cut repetitive manual work.",
-    hero: "AI that does a real job, with human checks.",
-    heroSub:
-      "We pick one narrow, useful job and test it on your real examples before it goes live.",
-    seoTitle: "AI Services & Automation | TeraOnic",
-    seoDescription:
-      "Practical AI for repeat enquiries, document search and data entry, tested on your examples with human checks. Free consultation, reply in one business day.",
-    serviceType: "AI services and automation",
-    chips: ["Human review", "Your data", "Narrow scope", "Tested first"],
-    whoFor: ["Too many repeat enquiries", "Documents nobody can search", "Manual data entry eating hours"],
-    problems: [
-      { problem: "A chatbot that invents answers", response: "Grounded in your content, with human handoff." },
-      { problem: "Copy-pasting data all day", response: "Extraction with a human check before saving." },
-      { problem: "Answers buried in documents", response: "Search over your own files, cited back to you." },
-    ],
-    included: [
-      { icon: LuCompass, label: "Use-case scoping", text: "The smallest job AI can do reliably." },
-      { icon: LuWorkflow, label: "Integration", text: "Into your site, app or internal tools." },
-      { icon: LuShieldCheck, label: "Guardrails", text: "Human review where mistakes matter." },
-      { icon: LuClipboardList, label: "Handover", text: "How it works, in plain language." },
-    ],
-    examples: ["Support assistant", "Document search", "Data extraction", "Workflow automation", "Internal copilot", "Enquiry triage"],
-    process: [
-      { step: "Message", text: "Describe the repetitive task. Reply in one business day." },
-      { step: "Prototype", text: "Tested on your real examples." },
-      { step: "Integrate", text: "Wired into your site, app or tools." },
-      { step: "Review", text: "Human checks stay where they matter." },
-    ],
-    costDrivers: ["Data readiness", "Integrations", "Accuracy needs", "Usage volume"],
-    relatedCategories: [],
-    faqs: [
-      {
-        question: "Will it make mistakes?",
-        answer: "AI can. That's why we test on your examples and keep human review where it matters.",
+        question: "Do I need to install anything on my phone?",
+        answer: "We can build a browser-based system that works on your phone and computer. You can check updates wherever you have an internet connection.",
       },
       {
-        question: "What happens to my data?",
-        answer: "Your data stays yours. We agree how it's used before building anything.",
-      },
-      {
-        question: "What does AI usage cost after launch?",
-        answer: "Usage costs are explained up front, so there are no surprise bills.",
+        question: "What do you need for the first conversation?",
+        answer: "Describe the task you want to simplify using a fictional case. Please leave out client names, documents and payment records.",
       },
     ],
   },
   {
     slug: "consultation",
-    number: "04",
+    number: "03",
     title: "Consultation",
     shortTitle: "Consultation",
     icon: LuMessageSquare,
     description: "Talk through what to build, before you commit.",
     hero: "Start with a message, not a sales call.",
     heroSub:
-      "Tell us what you are trying to build. We reply within one business day with the next steps.",
+      "Talk through your website or software needs with us for free. No commitment.",
     seoTitle: "Free Software Consultation | TeraOnic",
     seoDescription:
-      "Not sure what to build or what it should cost? Message TeraOnic for a free consultation. Written next steps within one business day, no booking needed.",
+      "Not sure what to build or what it should cost? Message TeraOnic for a free consultation. Get a fixed price in writing before you commit.",
     serviceType: "Software consultation",
-    chips: ["Free", "No booking", "Reply in 1 business day", "No obligation"],
-    whoFor: ["An idea you're not sure how to scope", "A site or app that needs a second opinion", "A quote you want checked"],
+    chips: ["Free", "No booking", "No obligation"],
+    whoFor: ["An idea you're not sure how to scope", "A website or practice system to review", "A quote you want checked"],
     problems: [
       { problem: "Quotes that don't match each other", response: "We explain what drives the difference." },
       { problem: "Not sure what to build first", response: "A smallest-useful-first-version plan." },
@@ -199,10 +137,10 @@ export const services = [
       { icon: LuWallet, label: "Cost drivers", text: "What makes it cost more or less." },
       { icon: LuMessagesSquare, label: "Fit check", text: "If we're not right for it, we'll say so." },
     ],
-    examples: ["Idea review", "Existing site review", "App scope check", "Quote review", "Redesign advice", "AI use-case check"],
+    examples: ["Idea review", "Existing site review", "Case tracking", "Quote review", "Redesign advice", "Payment follow-ups"],
     process: [
       { step: "Message", text: "Goal, audience, must-haves, timeline." },
-      { step: "Reply", text: "Within one business day, with next steps." },
+      { step: "Reply", text: "We suggest what to build first." },
       { step: "Scope", text: "Written scope if it's a fit." },
       { step: "Decide", text: "Agreed quote. You decide, no pressure." },
     ],
@@ -229,15 +167,31 @@ export const serviceBySlug = (slug) => services.find((s) => s.slug === slug);
 
 export const servicesIndexFaqs = [
   {
-    question: "Do you work with clients outside Pakistan?",
-    answer: "Yes. We work with US and international clients, send written updates, and reply within one business day.",
+    question: "Do I need a completely new website?",
+    answer: "Sometimes updating existing pages, improving navigation or replacing a difficult contact form is enough. We review the current website before recommending a rebuild.",
   },
   {
-    question: "How does pricing work?",
-    answer: "Free consultation, written scope, then an agreed quote before work starts.",
+    question: "Can you work with my existing website?",
+    answer: "Yes, depending on its platform, condition and the access available. We’ll explain what can be changed before work begins.",
   },
   {
-    question: "Who owns the code and accounts?",
-    answer: "You do. We hand over the code, domain and accounts at launch.",
+    question: "Can I start with a website and add an intake system later?",
+    answer: "Yes. We can start with a simple inquiry form and introduce routing, follow-up tools or integrations as your requirements develop.",
+  },
+  {
+    question: "Can I manage cases from my phone?",
+    answer: "Yes. We can build your practice management system to work in a phone browser, so you can open case files and check deadlines away from your desk.",
+  },
+  {
+    question: "Can you help with website content?",
+    answer: "We can organize your pages and help present your services in clear language. Your firm reviews and approves all legal information before publication.",
+  },
+  {
+    question: "Can the system help us follow up on late payments?",
+    answer: "Yes. We can track installments, show the remaining balance and flag missed due dates. Each follow-up can have an assigned person, a reminder date and a record of the last conversation.",
+  },
+  {
+    question: "What should I send for a free consultation?",
+    answer: "Your website address, if you have one, a short description of your practice and what you’d like to improve. Please leave out confidential client information.",
   },
 ];

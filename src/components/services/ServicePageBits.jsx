@@ -42,7 +42,7 @@ export function CtaButton({ align = "center" }) {
         <LuArrowRight size={18} aria-hidden="true" />
       </Link>
       <p className="text-sm text-gray-500 mt-3">
-        Send a message. We reply within one business day. No booking needed.
+        No booking or commitment required.
       </p>
     </div>
   );
